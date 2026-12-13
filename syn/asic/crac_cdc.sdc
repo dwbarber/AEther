@@ -1,19 +1,31 @@
 # crac_cdc.sdc: Clock-domain crossing constraints for crac_chip_core / crac_core (Genus / Innovus).
 # Covers the clk_core (50 MHz, 20.0 ns) <-> clk_pix (25.157 MHz, 39.75 ns) boundary in display_top.
+# The WPI180D pad-ring top exposes these clocks as top_0 (core) and top_4 (pixel).
 
 set core_period [expr {[info exists ::env(CORE_PERIOD)] ? $::env(CORE_PERIOD) : 20.0}]
 set pix_period  [expr {[info exists ::env(PIX_PERIOD)]  ? $::env(PIX_PERIOD)  : 39.75}]
 set cdc_max_dly [expr {$core_period - 1.0}]
 
+set core_clock_port [get_ports -quiet clk_core]
+if {[sizeof_collection $core_clock_port] == 0} {
+  set core_clock_port [get_ports -quiet top_0]
+}
+if {[sizeof_collection $core_clock_port] == 0} {
+  error "crac_cdc.sdc: expected clk_core or WPI180D core clock port top_0"
+}
 if {[sizeof_collection [get_clocks -quiet clk_core]] == 0} {
-  if {[sizeof_collection [get_ports -quiet clk_core]] > 0} {
-    create_clock -name clk_core -period $core_period [get_ports clk_core]
-  }
+  create_clock -name clk_core -period $core_period $core_clock_port
+}
+
+set pix_clock_port [get_ports -quiet clk_pix]
+if {[sizeof_collection $pix_clock_port] == 0} {
+  set pix_clock_port [get_ports -quiet top_4]
+}
+if {[sizeof_collection $pix_clock_port] == 0} {
+  error "crac_cdc.sdc: expected clk_pix or WPI180D pixel clock port top_4"
 }
 if {[sizeof_collection [get_clocks -quiet clk_pix]] == 0} {
-  if {[sizeof_collection [get_ports -quiet clk_pix]] > 0} {
-    create_clock -name clk_pix -period $pix_period [get_ports clk_pix]
-  }
+  create_clock -name clk_pix -period $pix_period $pix_clock_port
 }
 
 set c_core [get_clocks -quiet clk_core]

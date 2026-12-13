@@ -31,7 +31,7 @@ read_qrc $qrc
 
 set rtlflist [getenv RTLFLIST]
 
-set_db init_hdl_search_path ../rtl/
+set_db init_hdl_search_path ../../rtl/
 read_hdl -language sv -f $rtlflist
 
 if {![info exists ::env(TOP)] } {
