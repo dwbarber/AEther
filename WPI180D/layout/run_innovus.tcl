@@ -117,14 +117,14 @@ add_stripes \
         -set_to_set_distance 1300 \
         -nets {VDD VSS}
 
-#add_stripes \
-#        -layer METAL2 \
-#        -direction vertical \
-#        -width 4.75 \
-#        -spacing 3 \
-#        -start_offset 70 \
-#        -set_to_set_distance 400 \
-#        -nets {VDD VSS}
+add_stripes \
+        -layer METAL2 \
+        -direction vertical \
+        -width 4.75 \
+        -spacing 3 \
+        -start_offset 70 \
+        -set_to_set_distance 400 \
+        -nets {VDD VSS}
 
 route_special \
 	-connect {core_pin}  \

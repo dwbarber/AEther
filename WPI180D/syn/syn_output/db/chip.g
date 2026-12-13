@@ -1,6 +1,6 @@
 ######################################################################
 
-# Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Tue Dec 08 18:37:50 EST 2026
+# Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Sat Dec 12 22:00:55 EST 2026
 
 # This file contains the Genus script for design:chip
 
@@ -14,14 +14,14 @@ set_db -quiet phys_route_time_out 120.0
 set_db -quiet db_units 2000
 set_db -quiet capacitance_per_unit_length_mmmc {}
 set_db -quiet resistance_per_unit_length_mmmc {}
-set_db -quiet runtime_by_stage {{PBS_Generic-Start 0 38 0.0 39.0} {to_generic 517 559 526 568} {first_condense 62 655 53 645} {PBS_Generic_Opt-Post 638 676 624.756293 663.756293} {{PBS_Generic-Postgen HBO Optimizations} 2 678 2.0 665.756293} {PBS_TechMap-Start 0 682 0.0 669.756293} {{PBS_TechMap-Premap HBO Optimizations} 3 685 2.0 671.756293} {first_condense 64 752 48 719} {reify 109 861 59 779} {global_incr_map 39 902 26 808} {{PBS_Techmap-Global Mapping} 227 912 224.18561100000034 895.9419040000004} {{PBS_TechMap-Datapath Postmap Operations} 11 923 11.410886000000005 907.3527900000004} {{PBS_TechMap-Postmap HBO Optimizations} 0 923 0.5093389999999545 907.8621290000003} {{PBS_TechMap-Postmap Clock Gating} 4 927 4.0 911.8621290000003} {{PBS_TechMap-Postmap Cleanup} 2 929 2.459500000000048 914.3216290000004} {PBS_Techmap-Post_MBCI 0 929 0.0 914.3216290000004} {incr_opt 8 941 10 844} }
+set_db -quiet runtime_by_stage {{PBS_Generic-Start 0 41 0.0 40.0} {to_generic 500 545 510 553} {first_condense 64 640 55 628} {PBS_Generic_Opt-Post 620 661 607.189521 647.189521} {{PBS_Generic-Postgen HBO Optimizations} 2 663 2.0 649.189521} {PBS_TechMap-Start 0 667 0.0 654.189521} {{PBS_TechMap-Premap HBO Optimizations} 1 669 2.0 656.189521} {first_condense 63 736 49 704} {reify 105 841 61 766} {global_incr_map 34 876 24 793} {{PBS_Techmap-Global Mapping} 216 886 215.5616330000006 871.7511540000006} {{PBS_TechMap-Datapath Postmap Operations} 11 897 11.35108799999989 883.1022420000005} {{PBS_TechMap-Postmap HBO Optimizations} 1 898 0.48646800000005896 883.5887100000006} {{PBS_TechMap-Postmap Clock Gating} 2 900 3.0 886.5887100000006} {{PBS_TechMap-Postmap Cleanup} 3 903 2.4486590000000206 889.0373690000006} {PBS_Techmap-Post_MBCI 0 903 0.0 889.0373690000006} {incr_opt 7 913 8 827} }
 set_db -quiet timing_adjust_tns_of_complex_flops false
 set_db -quiet hdl_language sv
 set_db -quiet tinfo_tstamp_file .rs_dwbarber.tstamp
 set_db -quiet metric_enable true
 set_db -quiet design_process_node 180
 set_db -quiet use_area_from_lef true
-set_db -quiet flow_metrics_snapshot_uuid 94328281-9f1e-4f57-b51f-e15c020da162
+set_db -quiet flow_metrics_snapshot_uuid eabd9225-f8bb-41fc-b833-b89903536d74
 set_db -quiet syn_generic_effort low
 set_db -quiet syn_map_effort low
 set_db -quiet syn_opt_effort low
@@ -38,85 +38,54 @@ set_db -quiet operating_condition:default_emulate_libset_max/tpd018nvtc/NCCOM .t
 set_db -quiet operating_condition:default_emulate_libset_max/tpd018nvtc/_nominal_ .tree_type balanced_tree
 # BEGIN MSV SECTION
 # END MSV SECTION
-define_clock -name clk -domain domain_1 -period 12500.0 -divide_period 1 -rise 0 -divide_rise 1 -fall 1 -divide_fall 2 -remove -design design:chip port:chip/top_0
-set_db -quiet clock:chip/clk .slew {250.0 250.0 250.0 250.0}
-set_db -quiet clock:chip/clk .clock_setup_uncertainty {150.0 150.0}
-set_db -quiet clock:chip/clk .clock_hold_uncertainty {150.0 150.0}
-define_cost_group -design design:chip -name clk
-external_delay -accumulate -input {0.0 no_value 0.0 no_value} -clock clock:chip/clk -name create_clock_delay_domain_1_clk_R_0 port:chip/top_0
-set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_R_0 .clock_network_latency_included true
-external_delay -accumulate -input {no_value 0.0 no_value 0.0} -clock clock:chip/clk -edge_fall -name create_clock_delay_domain_1_clk_F_0 port:chip/top_0
-set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_F_0 .clock_network_latency_included true
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13 port:chip/top_1
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_1_1 port:chip/top_2
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_2_1 port:chip/top_3
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_3_1 port:chip/top_4
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_4_1 port:chip/top_5
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_5_1 port:chip/top_8
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_6_1 port:chip/top_9
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_7_1 port:chip/top_10
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_8_1 port:chip/top_11
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_9_1 port:chip/left_0
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_10_1 port:chip/left_1
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_11_1 port:chip/left_2
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_12_1 port:chip/left_3
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_13_1 port:chip/left_4
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_14_1 port:chip/left_5
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_15_1 port:chip/left_6
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_16_1 port:chip/left_7
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_17_1 port:chip/left_8
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_18_1 port:chip/left_9
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_19_1 port:chip/left_10
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_20_1 port:chip/left_11
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_21_1 port:chip/right_8
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_22_1 port:chip/right_9
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_23_1 port:chip/right_10
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_24_1 port:chip/right_11
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_25_1 {port:chip/right_2 port:chip/right_2}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_26_1 {port:chip/right_3 port:chip/right_3}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_27_1 {port:chip/right_4 port:chip/right_4}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_28_1 {port:chip/right_5 port:chip/right_5}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_29_1 {port:chip/VDDPST port:chip/VDDPST}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_30_1 {port:chip/VSSPST port:chip/VSSPST}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_31_1 {port:chip/VDD port:chip/VDD}
-external_delay -accumulate -input {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_13_32_1 {port:chip/VSS port:chip/VSS}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14 port:chip/top_6
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_32_1 port:chip/top_7
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_33_1 port:chip/bottom_0
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_34_1 port:chip/bottom_1
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_35_1 port:chip/bottom_2
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_36_1 port:chip/bottom_3
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_37_1 port:chip/bottom_4
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_38_1 port:chip/bottom_5
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_39_1 port:chip/bottom_6
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_40_1 port:chip/bottom_7
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_41_1 port:chip/bottom_8
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_42_1 port:chip/bottom_9
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_43_1 port:chip/bottom_10
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_44_1 port:chip/right_0
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_45_1 port:chip/right_1
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_46_1 port:chip/right_6
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_47_1 port:chip/right_7
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_48_1 {port:chip/right_2 port:chip/right_2}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_49_1 {port:chip/right_3 port:chip/right_3}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_50_1 {port:chip/right_4 port:chip/right_4}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_51_1 {port:chip/right_5 port:chip/right_5}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_52_1 {port:chip/VDDPST port:chip/VDDPST}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_53_1 {port:chip/VSSPST port:chip/VSSPST}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_54_1 {port:chip/VDD port:chip/VDD}
-external_delay -accumulate -output {1000.0 1000.0 1000.0 1000.0} -clock clock:chip/clk -name constraints_clk.sdc_line_14_55_1 {port:chip/VSS port:chip/VSS}
-path_group -paths [specify_paths -lenient -to clock:chip/clk]  -name clk -group cost_group:chip/clk -user_priority -1047552
+define_clock -name clk_core -domain domain_1 -period 20000.0 -divide_period 1 -rise 0 -divide_rise 1 -fall 1 -divide_fall 2 -remove -design design:chip port:chip/top_0
+define_clock -name clk_pix -domain domain_1 -period 39750.0 -divide_period 1 -rise 0 -divide_rise 1 -fall 1 -divide_fall 2 -remove -design design:chip port:chip/top_4
+define_cost_group -design design:chip -name clk_core
+define_cost_group -design design:chip -name clk_pix
+external_delay -accumulate -input {0.0 no_value 0.0 no_value} -clock clock:chip/clk_core -name create_clock_delay_domain_1_clk_core_R_0 port:chip/top_0
+set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_core_R_0 .clock_network_latency_included true
+external_delay -accumulate -input {no_value 0.0 no_value 0.0} -clock clock:chip/clk_core -edge_fall -name create_clock_delay_domain_1_clk_core_F_0 port:chip/top_0
+set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_core_F_0 .clock_network_latency_included true
+external_delay -accumulate -input {0.0 no_value 0.0 no_value} -clock clock:chip/clk_pix -name create_clock_delay_domain_1_clk_pix_R_0 port:chip/top_4
+set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_pix_R_0 .clock_network_latency_included true
+external_delay -accumulate -input {no_value 0.0 no_value 0.0} -clock clock:chip/clk_pix -edge_fall -name create_clock_delay_domain_1_clk_pix_F_0 port:chip/top_4
+set_db -quiet external_delay:chip/create_clock_delay_domain_1_clk_pix_F_0 .clock_network_latency_included true
+path_group -paths [specify_paths -lenient -to clock:chip/clk_core]  -name clk_core -group cost_group:chip/clk_core -user_priority -1047552
+path_group -paths [specify_paths -lenient -to clock:chip/clk_pix]  -name clk_pix -group cost_group:chip/clk_pix -user_priority -1047552
+path_delay -paths [specify_paths -from {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]}} -to {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[5]}}]  -name crac_cdc.sdc_line_48 -delay 19000.0 -setup -user_priority -892928
+set_db -quiet exception:chip/crac_cdc.sdc_line_48 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 48}}
+set_db -quiet exception:chip/crac_cdc.sdc_line_48 .path_delay_ignore_latency true
+path_disable -paths [specify_paths -lenient -from {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wgray_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]}} -to {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_w2r_meta_reg[5]}}]  -name crac_cdc.sdc_line_48_1 -hold -user_priority -778240
+set_db -quiet exception:chip/crac_cdc.sdc_line_48_1 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 48}}
+path_delay -paths [specify_paths -from {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[0]}} -to {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[5]}}]  -name crac_cdc.sdc_line_51 -delay 19000.0 -setup -user_priority -892928
+set_db -quiet exception:chip/crac_cdc.sdc_line_51 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 51}}
+set_db -quiet exception:chip/crac_cdc.sdc_line_51 .path_delay_ignore_latency true
+path_disable -paths [specify_paths -lenient -from {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rgray_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_rbin_reg[0]}} -to {{inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_u_r2w_meta_reg[5]}}]  -name crac_cdc.sdc_line_51_1 -hold -user_priority -778240
+set_db -quiet exception:chip/crac_cdc.sdc_line_51_1 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 51}}
+path_delay -paths [specify_paths -from clock:chip/clk_core -to {{inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[2]}}]  -name crac_cdc.sdc_line_56 -delay 19000.0 -setup -user_priority -907264
+set_db -quiet exception:chip/crac_cdc.sdc_line_56 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 56}}
+set_db -quiet exception:chip/crac_cdc.sdc_line_56 .path_delay_ignore_latency true
+path_disable -paths [specify_paths -lenient -from clock:chip/clk_core -to {{inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[2]}}]  -name crac_cdc.sdc_line_56_1 -hold -user_priority -763904
+set_db -quiet exception:chip/crac_cdc.sdc_line_56_1 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 56}}
+path_delay -paths [specify_paths -from clock:chip/clk_pix -to {{inst:chip/u_core_u_top_u_core_u_disp_u_ur_sync_u_sync_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_frame_sync_u_sync_meta_reg[0]}}]  -name zipped_path_delay_1 -delay 19000.0 -setup -user_priority -907264
+set_db -quiet exception:chip/zipped_path_delay_1 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 58} {../../syn/asic/crac_cdc.sdc 57}}
+set_db -quiet exception:chip/zipped_path_delay_1 .path_delay_ignore_latency true
+path_disable -paths [specify_paths -lenient -from clock:chip/clk_pix -to {{inst:chip/u_core_u_top_u_core_u_disp_u_ur_sync_u_sync_meta_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_frame_sync_u_sync_meta_reg[0]}}]  -name zipped_path_disable_0 -hold -user_priority -763904
+set_db -quiet exception:chip/zipped_path_disable_0 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 58} {../../syn/asic/crac_cdc.sdc 57}}
+path_disable -paths [specify_paths -lenient -from {{inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[0]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[1]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[2]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[3]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[4]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[5]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[6]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[7]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[8]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[9]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[10]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[11]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[12]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[13]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[14]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[15]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[16]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[17]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[18]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[19]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[20]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[21]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[22]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[23]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[24]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[25]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[26]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[27]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[28]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[29]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[30]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[31]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[32]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[33]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[34]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[35]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[36]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[37]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[38]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[39]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[40]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[41]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[42]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[43]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[44]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[45]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[46]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[47]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[48]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[49]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[50]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[51]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[52]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[53]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[54]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[55]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[56]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[57]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[58]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[59]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[60]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[61]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[62]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[63]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[64]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[65]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[66]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[67]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[68]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[69]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[70]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[71]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[72]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[73]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[74]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[75]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[76]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[77]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[78]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[79]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[80]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[81]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[82]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[83]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[84]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[85]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[86]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[87]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[88]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[89]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[90]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[91]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[92]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[93]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[94]} {inst:chip/u_core_u_top_u_core_u_disp_u_pal_pal_reg[95]}} -to clock:chip/clk_pix]  -name crac_cdc.sdc_line_62 -user_priority -771072
+set_db -quiet exception:chip/crac_cdc.sdc_line_62 .sdc_filename_linenumber {{../../syn/asic/crac_cdc.sdc 62}}
+set_clock_groups_write_script -name "clock_groups_clk_core_to_clk_pix" -asynchronous -group clock:chip/clk_core -group clock:chip/clk_pix
 # BEGIN DFT SECTION
 set_db -quiet dft_scan_style muxed_scan
 set_db -quiet dft_scanbit_waveform_analysis false
 # END DFT SECTION
-set_db -quiet design:chip .seq_reason_deleted_internal {{{u_core/u_spi/sh_reg[7]} unloaded {u_core/u_spi/sh[7]}} {{u_core/u_top/u_pad/raw_reg[0]} unloaded {u_core/u_top/u_pad/raw[0]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][8]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][8]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][9]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][9]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][10]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][10]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][11]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][11]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][16]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][16]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][17]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][17]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][18]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][18]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][19]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][19]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][20]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][20]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][21]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][21]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][24]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][24]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][25]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][25]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][26]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][26]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][27]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][27]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][28]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][28]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][29]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][29]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][31]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][25]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][25]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][26]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][26]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][27]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][27]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][28]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][28]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][29]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][29]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][31]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]}} {u_core/u_top/u_core/u_mem/u_init/rcnt unloaded u_core/u_top/u_core/u_mem/u_init/rcnt} {u_core/u_top/u_core/u_disp/u_pix/hc1_b0 unloaded u_core/u_top/u_core/u_disp/u_pix/hc1_b0} {u_core/u_top/u_core/u_raster/anyp unloaded u_core/u_top/u_core/u_raster/anyp} {u_core/u_top/u_core/u_raster/holes unloaded u_core/u_top/u_core/u_raster/holes} {u_core/u_top/u_core/u_csr/pal_lo_wr_en_reg unloaded u_core/u_top/u_core/u_csr/pal_lo_wr_en} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[0]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[0]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[1]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[1]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[2]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[2]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[3]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[3]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[0]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[0]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[1]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[1]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[2]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[2]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[3]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[3]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[4]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[4]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[5]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[5]}} {{u_core/u_top/u_core/u_disp/u_ctl_sync/meta_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_ctl_sync/meta[3]}} {{u_core/u_top/u_core/u_disp/u_ctl_sync/sync_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_ctl_sync/sync[3]}} {u_core/u_top/u_core/u_disp/u_pix/hc1_last_x_reg unloaded u_core/u_top/u_core/u_disp/u_pix/hc1_last_x} {u_core/u_top/u_core/u_disp/u_pix/de_reg unloaded u_core/u_top/u_core/u_disp/u_pix/de} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][0]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][0]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][1]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][1]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][2]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][2]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][3]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][3]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][4]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][4]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][5]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][5]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][6]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][6]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][7]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][7]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][8]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][8]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][9]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][9]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][10]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][10]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][11]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][11]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][16]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][16]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][17]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][17]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][18]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][18]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][19]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][19]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][20]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][20]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][21]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][21]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][31]}} {{u_core/u_top/u_core/mip_cfg_reg[0]} unloaded {u_core/u_top/u_core/mip_cfg[0]}} {{u_core/u_top/u_core/mip_cfg_reg[1]} unloaded {u_core/u_top/u_core/mip_cfg[1]}} {{u_core/u_top/u_core/mip_cfg_reg[2]} unloaded {u_core/u_top/u_core/mip_cfg[2]}} {{u_core/u_top/u_core/mip_cfg_reg[3]} unloaded {u_core/u_top/u_core/mip_cfg[3]}} {{u_core/u_top/u_core/mip_cfg_reg[4]} unloaded {u_core/u_top/u_core/mip_cfg[4]}} {{u_core/u_top/u_core/mip_cfg_reg[5]} unloaded {u_core/u_top/u_core/mip_cfg[5]}} {{u_core/u_top/u_boot/err_reg[3]} {{constant 0}} {u_core/u_top/u_boot/err[3]}} {{u_core/u_top/u_core/u_mem/u_phy/sr_tx_reg[0]} {{constant 0}} {u_core/u_top/u_core/u_mem/u_phy/sr_tx[0]}} {{u_core/u_top/u_core/u_disp/u_dma/req_len_reg[7]} {{constant 0}} {u_core/u_top/u_core/u_disp/u_dma/req_len[7]}} {{u_core/u_top/u_core/u_raster/req_len_reg[5]} {{constant 0}} {u_core/u_top/u_core/u_raster/req_len[5]}} {{u_core/u_top/u_core/u_raster/req_len_reg[6]} {{constant 0}} {u_core/u_top/u_core/u_raster/req_len[6]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][3]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][3]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][3]}} {{u_core/u_top/u_core/u_raster/bx0_reg[8]} {{constant 0}} {u_core/u_top/u_core/u_raster/bx0[8]}} {{u_core/u_top/u_core/u_p3/req_len_reg[5]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[5]}} {{u_core/u_top/u_core/u_p3/req_len_reg[6]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[6]}} {{u_core/u_top/u_core/u_p3/req_len_reg[7]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[7]}} {{u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q_reg} {{constant 0}} {u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q}} {{u_core/u_top/u_core/u_disp/u_fifo/rgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/rbin_reg[6]}} {u_core/u_top/u_core/u_disp/u_fifo/rgray[6]} {u_core/u_top/u_core/u_disp/u_fifo/rbin[6]}} {{u_core/u_top/u_core/u_disp/u_fifo/wgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/wbin_reg[6]}} {u_core/u_top/u_core/u_disp/u_fifo/wgray[6]} {u_core/u_top/u_core/u_disp/u_fifo/wbin[6]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[0][20]}} {u_core/u_top/u_core/u_raster/esty[0][21]} {u_core/u_top/u_core/u_raster/esty[0][20]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[1][20]}} {u_core/u_top/u_core/u_raster/esty[1][21]} {u_core/u_top/u_core/u_raster/esty[1][20]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[2][20]}} {u_core/u_top/u_core/u_raster/esty[2][21]} {u_core/u_top/u_core/u_raster/esty[2][20]}} {u_core/u_top/u_core/u_raster/uv_on_reg {{merged with u_core/u_top/u_core/u_raster/has_uv_reg}} u_core/u_top/u_core/u_raster/uv_on u_core/u_top/u_core/u_raster/has_uv} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[2]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[2]} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[1]}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[3]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[3]} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[1]}} {{u_core/u_top/u_core_u_mem_u_phy_mk_reg[8]} unloaded {u_core/u_top/u_core/u_mem/u_phy/mk[8]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[34]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[34]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[35]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[35]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[36]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[36]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[37]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[37]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[1]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[1]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[2]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[2]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[3]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[4]} unloaded {u_core/u_top/u_core/u_raster/rcnt[4]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[5]} unloaded {u_core/u_top/u_core/u_raster/rcnt[5]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[6]} unloaded {u_core/u_top/u_core/u_raster/rcnt[6]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[7]} unloaded {u_core/u_top/u_core/u_raster/rcnt[7]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[4]} unloaded {u_core/u_top/u_core/u_raster/wcnt[4]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[5]} unloaded {u_core/u_top/u_core/u_raster/wcnt[5]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[6]} unloaded {u_core/u_top/u_core/u_raster/wcnt[6]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[7]} unloaded {u_core/u_top/u_core/u_raster/wcnt[7]}} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[0]} unloaded {u_core/u_top/u_core/u_p4_mux/rr_ptr[0]}} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[1]} unloaded {u_core/u_top/u_core/u_p4_mux/rr_ptr[1]}} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[2]} unloaded {u_core/u_top/u_core/u_p4_mux/rr_ptr[2]}} {{u_core/u_top/u_core_u_mem_g_split[4].u_split_we_q_reg} {{constant 0}} {u_core/u_top/u_core/u_mem/g_split[4].u_split/we_q}} {{u_core/u_top/u_core_u_raster_estx_reg[0][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][3]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][3]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][3]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][0]} unloaded {u_core/u_top/u_core/u_raster/erow[1][0]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][1]} unloaded {u_core/u_top/u_core/u_raster/erow[1][1]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][2]} unloaded {u_core/u_top/u_core/u_raster/erow[1][2]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][3]} unloaded {u_core/u_top/u_core/u_raster/erow[1][3]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][0]} unloaded {u_core/u_top/u_core/u_raster/erow[2][0]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][1]} unloaded {u_core/u_top/u_core/u_raster/erow[2][1]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][2]} unloaded {u_core/u_top/u_core/u_raster/erow[2][2]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][3]} unloaded {u_core/u_top/u_core/u_raster/erow[2][3]}} {{u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[23]}} {u_core/u_top/u_core/g_tex.u_tex/q_addr[24]} {u_core/u_top/u_core/g_tex.u_tex/q_addr[23]}} {{u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[23]}} {u_core/u_top/u_core/g_tex.u_tex/c_addr[24]} {u_core/u_top/u_core/g_tex.u_tex/c_addr[23]}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[0]} {{constant 0}} {u_core/u_top/u_core/u_raster/u_div/mag[0]}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[1]} {{constant 0}} {u_core/u_top/u_core/u_raster/u_div/mag[1]}}}
-set_db -quiet design:chip .qos_by_stage {{to_generic {wns -11111111} {tns -111111111} {vep -111111111} {area 1785210} {cell_count 57970} {utilization  0.00} {runtime 517 559 526 568} }{first_condense {wns -11111111} {tns -111111111} {vep -111111111} {area 1833676} {cell_count 66429} {utilization  0.00} {runtime 62 655 53 645} }{first_condense {wns -11111111} {tns -111111111} {vep -111111111} {area 1825243} {cell_count 65972} {utilization  0.00} {runtime 64 752 48 719} }{reify {wns 659} {tns 0} {vep 0} {area 1294156} {cell_count 32356} {utilization  0.00} {runtime 109 863 59 781} }{global_incr_map {wns 420} {tns 0} {vep 0} {area 1267535} {cell_count 30970} {utilization  0.00} {runtime 39 903 26 810} }{incr_opt {wns 214748365} {tns 0} {vep 0} {area 1267350} {cell_count 30825} {utilization  0.00} {runtime 8 941 10 844} }}
+set_db -quiet design:chip .seq_reason_deleted_internal {{{u_core/u_spi/sh_reg[7]} unloaded {u_core/u_spi/sh[7]}} {{u_core/u_top/u_pad/raw_reg[0]} unloaded {u_core/u_top/u_pad/raw[0]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][8]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][8]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][9]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][9]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][10]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][10]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][11]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][11]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][16]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][16]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][17]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][17]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][18]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][18]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][19]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][19]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][20]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][20]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][21]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][21]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][24]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][24]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][25]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][25]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][26]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][26]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][27]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][27]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][28]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][28]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][29]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][29]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][31]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][25]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][25]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][26]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][26]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][27]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][27]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][28]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][28]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][29]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][29]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[0][31]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]}} {u_core/u_top/u_core/u_mem/u_init/rcnt unloaded u_core/u_top/u_core/u_mem/u_init/rcnt} {u_core/u_top/u_core/u_disp/u_pix/hc1_b0 unloaded u_core/u_top/u_core/u_disp/u_pix/hc1_b0} {u_core/u_top/u_core/u_raster/anyp unloaded u_core/u_top/u_core/u_raster/anyp} {u_core/u_top/u_core/u_raster/holes unloaded u_core/u_top/u_core/u_raster/holes} {u_core/u_top/u_core/u_csr/pal_lo_wr_en_reg unloaded u_core/u_top/u_core/u_csr/pal_lo_wr_en} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[0]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[0]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[1]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[1]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[2]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[2]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[3]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_idx[3]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[0]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[0]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[1]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[1]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[2]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[2]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[3]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[3]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[4]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[4]}} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[5]} unloaded {u_core/u_top/u_core/u_csr/pal_lo_wr_data[5]}} {{u_core/u_top/u_core/u_disp/u_ctl_sync/meta_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_ctl_sync/meta[3]}} {{u_core/u_top/u_core/u_disp/u_ctl_sync/sync_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_ctl_sync/sync[3]}} {u_core/u_top/u_core/u_disp/u_pix/hc1_last_x_reg unloaded u_core/u_top/u_core/u_disp/u_pix/hc1_last_x} {u_core/u_top/u_core/u_disp/u_pix/de_reg unloaded u_core/u_top/u_core/u_disp/u_pix/de} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][0]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][0]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][1]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][1]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][2]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][2]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][3]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][3]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][4]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][4]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][5]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][5]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][6]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][6]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][7]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[6][7]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][8]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][8]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][9]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][9]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][10]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][10]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][11]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][11]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][12]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][12]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][13]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][13]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][14]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][14]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][15]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[5][15]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][16]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][16]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][17]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][17]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][18]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][18]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][19]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][19]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][20]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][20]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][21]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][21]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][22]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][22]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][23]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[4][23]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][30]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][30]}} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][31]} unloaded {u_core/u_top/u_core/g_geom.u_obj_blk/act_w[1][31]}} {{u_core/u_top/u_core/mip_cfg_reg[0]} unloaded {u_core/u_top/u_core/mip_cfg[0]}} {{u_core/u_top/u_core/mip_cfg_reg[1]} unloaded {u_core/u_top/u_core/mip_cfg[1]}} {{u_core/u_top/u_core/mip_cfg_reg[2]} unloaded {u_core/u_top/u_core/mip_cfg[2]}} {{u_core/u_top/u_core/mip_cfg_reg[3]} unloaded {u_core/u_top/u_core/mip_cfg[3]}} {{u_core/u_top/u_core/mip_cfg_reg[4]} unloaded {u_core/u_top/u_core/mip_cfg[4]}} {{u_core/u_top/u_core/mip_cfg_reg[5]} unloaded {u_core/u_top/u_core/mip_cfg[5]}} {{u_core/u_top/u_boot/err_reg[3]} {{constant 0}} {u_core/u_top/u_boot/err[3]}} {{u_core/u_top/u_core/u_mem/u_phy/sr_tx_reg[0]} {{constant 0}} {u_core/u_top/u_core/u_mem/u_phy/sr_tx[0]}} {{u_core/u_top/u_core/u_disp/u_dma/req_len_reg[7]} {{constant 0}} {u_core/u_top/u_core/u_disp/u_dma/req_len[7]}} {{u_core/u_top/u_core/u_raster/req_len_reg[5]} {{constant 0}} {u_core/u_top/u_core/u_raster/req_len[5]}} {{u_core/u_top/u_core/u_raster/req_len_reg[6]} {{constant 0}} {u_core/u_top/u_core/u_raster/req_len[6]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[2][3]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[1][3]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][0]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][1]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][2]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/esty[0][3]}} {{u_core/u_top/u_core/u_raster/bx0_reg[8]} {{constant 0}} {u_core/u_top/u_core/u_raster/bx0[8]}} {{u_core/u_top/u_core/u_p3/req_len_reg[5]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[5]}} {{u_core/u_top/u_core/u_p3/req_len_reg[6]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[6]}} {{u_core/u_top/u_core/u_p3/req_len_reg[7]} {{constant 0}} {u_core/u_top/u_core/u_p3/req_len[7]}} {{u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q_reg} {{constant 0}} {u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q}} {{u_core/u_top/u_core/u_disp/u_fifo/rgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/rbin_reg[6]}} {u_core/u_top/u_core/u_disp/u_fifo/rgray[6]} {u_core/u_top/u_core/u_disp/u_fifo/rbin[6]}} {{u_core/u_top/u_core/u_disp/u_fifo/wgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/wbin_reg[6]}} {u_core/u_top/u_core/u_disp/u_fifo/wgray[6]} {u_core/u_top/u_core/u_disp/u_fifo/wbin[6]}} {{u_core/u_top/u_core/u_raster/esty_reg[0][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[0][20]}} {u_core/u_top/u_core/u_raster/esty[0][21]} {u_core/u_top/u_core/u_raster/esty[0][20]}} {{u_core/u_top/u_core/u_raster/esty_reg[1][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[1][20]}} {u_core/u_top/u_core/u_raster/esty[1][21]} {u_core/u_top/u_core/u_raster/esty[1][20]}} {{u_core/u_top/u_core/u_raster/esty_reg[2][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[2][20]}} {u_core/u_top/u_core/u_raster/esty[2][21]} {u_core/u_top/u_core/u_raster/esty[2][20]}} {u_core/u_top/u_core/u_raster/uv_on_reg {{merged with u_core/u_top/u_core/u_raster/has_uv_reg}} u_core/u_top/u_core/u_raster/uv_on u_core/u_top/u_core/u_raster/has_uv} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[2]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[2]} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[1]}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[3]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[3]} {u_core/u_top/u_core/u_mem/u_phy/sd_oe[1]}} {{u_core/u_top/u_core_u_mem_u_phy_mk_reg[8]} unloaded {u_core/u_top/u_core/u_mem/u_phy/mk[8]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[34]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[34]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[35]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[35]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[36]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[36]}} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[37]} unloaded {u_core/u_top/u_core/g_geom.u_geom/acc[37]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[1]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[1]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[2]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[2]}} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[3]} unloaded {u_core/u_top/u_core/u_disp/u_pix/vc1[3]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[4]} unloaded {u_core/u_top/u_core/u_raster/rcnt[4]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[5]} unloaded {u_core/u_top/u_core/u_raster/rcnt[5]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[6]} unloaded {u_core/u_top/u_core/u_raster/rcnt[6]}} {{u_core/u_top/u_core_u_raster_rcnt_reg[7]} unloaded {u_core/u_top/u_core/u_raster/rcnt[7]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[4]} unloaded {u_core/u_top/u_core/u_raster/wcnt[4]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[5]} unloaded {u_core/u_top/u_core/u_raster/wcnt[5]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[6]} unloaded {u_core/u_top/u_core/u_raster/wcnt[6]}} {{u_core/u_top/u_core_u_raster_wcnt_reg[7]} unloaded {u_core/u_top/u_core/u_raster/wcnt[7]}} {{u_core/u_top/u_core_u_mem_g_split[4].u_split_we_q_reg} {{constant 0}} {u_core/u_top/u_core/u_mem/g_split[4].u_split/we_q}} {{u_core/u_top/u_core_u_raster_estx_reg[0][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[0][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[0][3]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[1][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[1][3]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][0]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][0]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][1]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][1]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][2]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][2]}} {{u_core/u_top/u_core_u_raster_estx_reg[2][3]} {{constant 0}} {u_core/u_top/u_core/u_raster/estx[2][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[0][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[1][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[1][3]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][0]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][0]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][1]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][1]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][2]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][2]}} {{u_core/u_top/u_core_u_raster_ecur_reg[2][3]} unloaded {u_core/u_top/u_core/u_raster/ecur[2][3]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][0]} unloaded {u_core/u_top/u_core/u_raster/erow[1][0]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][1]} unloaded {u_core/u_top/u_core/u_raster/erow[1][1]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][2]} unloaded {u_core/u_top/u_core/u_raster/erow[1][2]}} {{u_core/u_top/u_core_u_raster_erow_reg[1][3]} unloaded {u_core/u_top/u_core/u_raster/erow[1][3]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][0]} unloaded {u_core/u_top/u_core/u_raster/erow[2][0]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][1]} unloaded {u_core/u_top/u_core/u_raster/erow[2][1]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][2]} unloaded {u_core/u_top/u_core/u_raster/erow[2][2]}} {{u_core/u_top/u_core_u_raster_erow_reg[2][3]} unloaded {u_core/u_top/u_core/u_raster/erow[2][3]}} {{u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[23]}} {u_core/u_top/u_core/g_tex.u_tex/q_addr[24]} {u_core/u_top/u_core/g_tex.u_tex/q_addr[23]}} {{u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[23]}} {u_core/u_top/u_core/g_tex.u_tex/c_addr[24]} {u_core/u_top/u_core/g_tex.u_tex/c_addr[23]}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[0]} {{constant 0}} {u_core/u_top/u_core/u_raster/u_div/mag[0]}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[1]} {{constant 0}} {u_core/u_top/u_core/u_raster/u_div/mag[1]}}}
+set_db -quiet design:chip .qos_by_stage {{to_generic {wns -11111111} {tns -111111111} {vep -111111111} {area 1797676} {cell_count 58993} {utilization  0.00} {runtime 500 545 510 553} }{first_condense {wns -11111111} {tns -111111111} {vep -111111111} {area 1836720} {cell_count 66426} {utilization  0.00} {runtime 64 640 55 628} }{first_condense {wns -11111111} {tns -111111111} {vep -111111111} {area 1829079} {cell_count 66038} {utilization  0.00} {runtime 63 736 49 704} }{reify {wns 871} {tns 0} {vep 0} {area 1267078} {cell_count 30000} {utilization  0.00} {runtime 105 842 61 768} }{global_incr_map {wns 634} {tns 0} {vep 0} {area 1247163} {cell_count 28806} {utilization  0.00} {runtime 34 877 24 795} }{incr_opt {wns 214748365} {tns 0} {vep 0} {area 1247635} {cell_count 28845} {utilization  0.00} {runtime 7 913 8 827} }}
 set_db -quiet design:chip .qos_data_collection_time 4
 set_db -quiet design:chip .seq_mbci_coverage 0.0
 set_db -quiet design:chip .hdl_user_name chip
 set_db -quiet design:chip .hdl_filelist {{default {-sv -f} {SYNTHESIS} {flist.txt} {} {}}}
-set_db -quiet design:chip .seq_reason_deleted {{{u_core/u_spi/sh_reg[7]} unloaded} {{u_core/u_top/u_pad/raw_reg[0]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][8]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][9]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][10]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][11]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][16]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][17]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][18]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][19]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][20]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][21]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][24]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][25]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][26]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][27]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][28]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][29]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][31]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][25]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][26]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][27]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][28]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][29]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][31]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]} unloaded} {u_core/u_top/u_core/u_mem/u_init/rcnt unloaded} {u_core/u_top/u_core/u_disp/u_pix/hc1_b0 unloaded} {u_core/u_top/u_core/u_raster/anyp unloaded} {u_core/u_top/u_core/u_raster/holes unloaded} {u_core/u_top/u_core/u_csr/pal_lo_wr_en_reg unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[0]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[1]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[2]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[3]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[0]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[1]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[2]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[3]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[4]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[5]} unloaded} {{u_core/u_top/u_core/u_disp/u_ctl_sync/meta_reg[3]} unloaded} {{u_core/u_top/u_core/u_disp/u_ctl_sync/sync_reg[3]} unloaded} {u_core/u_top/u_core/u_disp/u_pix/hc1_last_x_reg unloaded} {u_core/u_top/u_core/u_disp/u_pix/de_reg unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][0]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][1]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][2]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][3]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][4]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][5]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][6]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][7]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][8]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][9]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][10]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][11]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][16]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][17]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][18]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][19]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][20]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][21]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][31]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[0]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[1]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[2]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[3]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[4]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[5]} unloaded} {{u_core/u_top/u_boot/err_reg[3]} {{constant 0}}} {{u_core/u_top/u_core/u_mem/u_phy/sr_tx_reg[0]} {{constant 0}}} {{u_core/u_top/u_core/u_disp/u_dma/req_len_reg[7]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/req_len_reg[5]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/req_len_reg[6]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/bx0_reg[8]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[5]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[6]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[7]} {{constant 0}}} {{u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q_reg} {{constant 0}}} {{u_core/u_top/u_core/u_disp/u_fifo/rgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/rbin_reg[6]}}} {{u_core/u_top/u_core/u_disp/u_fifo/wgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/wbin_reg[6]}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[0][20]}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[1][20]}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[2][20]}}} {u_core/u_top/u_core/u_raster/uv_on_reg {{merged with u_core/u_top/u_core/u_raster/has_uv_reg}}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[2]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[3]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}}} {{u_core/u_top/u_core_u_mem_u_phy_mk_reg[8]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[34]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[35]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[36]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[37]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[1]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[2]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[3]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[4]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[5]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[6]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[7]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[4]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[5]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[6]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[7]} unloaded} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[0]} unloaded} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[1]} unloaded} {{u_core/u_top/u_core_u_p4_mux_rr_ptr_reg[2]} unloaded} {{u_core/u_top/u_core_u_mem_g_split[4].u_split_we_q_reg} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][3]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][3]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][3]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][0]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][1]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][2]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][3]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][0]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][1]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][2]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][3]} unloaded} {{u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[23]}}} {{u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[23]}}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[1]} {{constant 0}}}}
+set_db -quiet design:chip .seq_reason_deleted {{{u_core/u_spi/sh_reg[7]} unloaded} {{u_core/u_top/u_pad/raw_reg[0]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][8]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][9]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][10]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][11]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][16]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][17]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][18]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][19]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][20]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][21]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][24]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][25]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][26]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][27]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][28]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][29]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][31]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][25]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][26]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][27]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][28]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][29]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[0][31]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w[7]} unloaded} {u_core/u_top/u_core/u_mem/u_init/rcnt unloaded} {u_core/u_top/u_core/u_disp/u_pix/hc1_b0 unloaded} {u_core/u_top/u_core/u_raster/anyp unloaded} {u_core/u_top/u_core/u_raster/holes unloaded} {u_core/u_top/u_core/u_csr/pal_lo_wr_en_reg unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[0]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[1]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[2]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_idx_reg[3]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[0]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[1]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[2]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[3]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[4]} unloaded} {{u_core/u_top/u_core/u_csr/pal_lo_wr_data_reg[5]} unloaded} {{u_core/u_top/u_core/u_disp/u_ctl_sync/meta_reg[3]} unloaded} {{u_core/u_top/u_core/u_disp/u_ctl_sync/sync_reg[3]} unloaded} {u_core/u_top/u_core/u_disp/u_pix/hc1_last_x_reg unloaded} {u_core/u_top/u_core/u_disp/u_pix/de_reg unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][0]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][1]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][2]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][3]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][4]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][5]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][6]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[6][7]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][8]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][9]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][10]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][11]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][12]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][13]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][14]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[5][15]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][16]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][17]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][18]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][19]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][20]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][21]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][22]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[4][23]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][30]} unloaded} {{u_core/u_top/u_core/g_geom.u_obj_blk/act_w_reg[1][31]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[0]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[1]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[2]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[3]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[4]} unloaded} {{u_core/u_top/u_core/mip_cfg_reg[5]} unloaded} {{u_core/u_top/u_boot/err_reg[3]} {{constant 0}}} {{u_core/u_top/u_core/u_mem/u_phy/sr_tx_reg[0]} {{constant 0}}} {{u_core/u_top/u_core/u_disp/u_dma/req_len_reg[7]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/req_len_reg[5]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/req_len_reg[6]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][0]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][1]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][2]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][3]} {{constant 0}}} {{u_core/u_top/u_core/u_raster/bx0_reg[8]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[5]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[6]} {{constant 0}}} {{u_core/u_top/u_core/u_p3/req_len_reg[7]} {{constant 0}}} {{u_core/u_top/u_core/u_mem/g_split[0].u_split/we_q_reg} {{constant 0}}} {{u_core/u_top/u_core/u_disp/u_fifo/rgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/rbin_reg[6]}}} {{u_core/u_top/u_core/u_disp/u_fifo/wgray_reg[6]} {{merged with u_core/u_top/u_core/u_disp/u_fifo/wbin_reg[6]}}} {{u_core/u_top/u_core/u_raster/esty_reg[0][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[0][20]}}} {{u_core/u_top/u_core/u_raster/esty_reg[1][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[1][20]}}} {{u_core/u_top/u_core/u_raster/esty_reg[2][21]} {{merged with u_core/u_top/u_core/u_raster/esty_reg[2][20]}}} {u_core/u_top/u_core/u_raster/uv_on_reg {{merged with u_core/u_top/u_core/u_raster/has_uv_reg}}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[2]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}}} {{u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[3]} {{merged with u_core/u_top/u_core_u_mem_u_phy_sd_oe_reg[1]}}} {{u_core/u_top/u_core_u_mem_u_phy_mk_reg[8]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[34]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[35]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[36]} unloaded} {{u_core/u_top/u_core_g_geom.u_geom_acc_reg[37]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[1]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[2]} unloaded} {{u_core/u_top/u_core_u_disp/u_pix_vc1_reg[3]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[4]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[5]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[6]} unloaded} {{u_core/u_top/u_core_u_raster_rcnt_reg[7]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[4]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[5]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[6]} unloaded} {{u_core/u_top/u_core_u_raster_wcnt_reg[7]} unloaded} {{u_core/u_top/u_core_u_mem_g_split[4].u_split_we_q_reg} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[0][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[1][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][1]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][2]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_estx_reg[2][3]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_ecur_reg[0][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[0][3]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[1][3]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][0]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][1]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][2]} unloaded} {{u_core/u_top/u_core_u_raster_ecur_reg[2][3]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][0]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][1]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][2]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[1][3]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][0]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][1]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][2]} unloaded} {{u_core/u_top/u_core_u_raster_erow_reg[2][3]} unloaded} {{u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_q_addr_reg[23]}}} {{u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[24]} {{merged with u_core/u_top/u_core_g_tex.u_tex_c_addr_reg[23]}}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[0]} {{constant 0}}} {{u_core/u_top/u_core_u_raster_u_div/mag_reg[1]} {{constant 0}}}}
 set_db -quiet design:chip .verification_directory fv/chip
 set_db -quiet design:chip .lp_clock_gating_max_flops inf
 set_db -quiet design:chip .arch_filename ../../rtl/chip/chip.sv
@@ -147,171 +116,39 @@ set_db -quiet port:chip/right_8 .original_name right_8
 set_db -quiet port:chip/right_9 .original_name right_9
 set_db -quiet port:chip/right_10 .original_name right_10
 set_db -quiet port:chip/right_11 .original_name right_11
-set_db -quiet port:chip/right_2 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_2 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_2 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_2 .original_name right_2
-set_db -quiet port:chip/right_2 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_3 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_3 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_3 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_3 .original_name right_3
-set_db -quiet port:chip/right_3 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_4 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_4 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_4 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_4 .original_name right_4
-set_db -quiet port:chip/right_4 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_5 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_5 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_5 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_5 .original_name right_5
-set_db -quiet port:chip/right_5 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VDDPST .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VDDPST .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VDDPST .external_capacitance_min 1000.0
 set_db -quiet port:chip/VDDPST .original_name VDDPST
-set_db -quiet port:chip/VDDPST .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VSSPST .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VSSPST .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VSSPST .external_capacitance_min 1000.0
 set_db -quiet port:chip/VSSPST .original_name VSSPST
-set_db -quiet port:chip/VSSPST .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VDD .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VDD .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VDD .external_capacitance_min 1000.0
 set_db -quiet port:chip/VDD .original_name VDD
-set_db -quiet port:chip/VDD .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VSS .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VSS .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VSS .external_capacitance_min 1000.0
 set_db -quiet port:chip/VSS .original_name VSS
-set_db -quiet port:chip/VSS .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/top_6 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/top_6 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/top_6 .external_capacitance_min 1000.0
 set_db -quiet port:chip/top_6 .original_name top_6
-set_db -quiet port:chip/top_6 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/top_7 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/top_7 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/top_7 .external_capacitance_min 1000.0
 set_db -quiet port:chip/top_7 .original_name top_7
-set_db -quiet port:chip/top_7 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_0 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_0 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_0 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_0 .original_name bottom_0
-set_db -quiet port:chip/bottom_0 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_1 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_1 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_1 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_1 .original_name bottom_1
-set_db -quiet port:chip/bottom_1 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_2 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_2 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_2 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_2 .original_name bottom_2
-set_db -quiet port:chip/bottom_2 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_3 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_3 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_3 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_3 .original_name bottom_3
-set_db -quiet port:chip/bottom_3 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_4 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_4 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_4 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_4 .original_name bottom_4
-set_db -quiet port:chip/bottom_4 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_5 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_5 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_5 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_5 .original_name bottom_5
-set_db -quiet port:chip/bottom_5 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_6 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_6 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_6 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_6 .original_name bottom_6
-set_db -quiet port:chip/bottom_6 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_7 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_7 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_7 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_7 .original_name bottom_7
-set_db -quiet port:chip/bottom_7 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_8 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_8 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_8 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_8 .original_name bottom_8
-set_db -quiet port:chip/bottom_8 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_9 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_9 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_9 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_9 .original_name bottom_9
-set_db -quiet port:chip/bottom_9 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/bottom_10 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/bottom_10 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/bottom_10 .external_capacitance_min 1000.0
 set_db -quiet port:chip/bottom_10 .original_name bottom_10
-set_db -quiet port:chip/bottom_10 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_0 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_0 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_0 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_0 .original_name right_0
-set_db -quiet port:chip/right_0 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_1 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_1 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_1 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_1 .original_name right_1
-set_db -quiet port:chip/right_1 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_6 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_6 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_6 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_6 .original_name right_6
-set_db -quiet port:chip/right_6 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_7 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_7 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_7 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_7 .original_name right_7
-set_db -quiet port:chip/right_7 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_2 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_2 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_2 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_2 .original_name right_2
-set_db -quiet port:chip/right_2 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_3 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_3 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_3 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_3 .original_name right_3
-set_db -quiet port:chip/right_3 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_4 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_4 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_4 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_4 .original_name right_4
-set_db -quiet port:chip/right_4 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/right_5 .external_pin_cap_min 1000.0
-set_db -quiet port:chip/right_5 .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/right_5 .external_capacitance_min 1000.0
 set_db -quiet port:chip/right_5 .original_name right_5
-set_db -quiet port:chip/right_5 .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VDDPST .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VDDPST .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VDDPST .external_capacitance_min 1000.0
 set_db -quiet port:chip/VDDPST .original_name VDDPST
-set_db -quiet port:chip/VDDPST .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VSSPST .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VSSPST .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VSSPST .external_capacitance_min 1000.0
 set_db -quiet port:chip/VSSPST .original_name VSSPST
-set_db -quiet port:chip/VSSPST .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VDD .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VDD .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VDD .external_capacitance_min 1000.0
 set_db -quiet port:chip/VDD .original_name VDD
-set_db -quiet port:chip/VDD .external_pin_cap {1000.0 1000.0}
-set_db -quiet port:chip/VSS .external_pin_cap_min 1000.0
-set_db -quiet port:chip/VSS .external_capacitance_max {1000.0 1000.0}
-set_db -quiet port:chip/VSS .external_capacitance_min 1000.0
 set_db -quiet port:chip/VSS .original_name VSS
-set_db -quiet port:chip/VSS .external_pin_cap {1000.0 1000.0}
 set_db -quiet inst:chip/IO_POC .original_name IO_POC
 set_db -quiet inst:chip/IO_POC .single_bit_orig_name IO_POC
 set_db -quiet inst:chip/IO_POC .dont_touch true
@@ -1155,6 +992,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_bi_reg[0]} .orig_hdl_instantiated f
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bi_reg[0]} .single_bit_orig_name {u_core/u_top/u_boot/bi[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bi_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_bi_reg[0]/Q} .original_name {u_core/u_top/u_boot/bi[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .original_name {{u_core/u_top/u_boot/bst[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .single_bit_orig_name {u_core/u_top/u_boot/bst[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[1]/Q} .original_name {u_core/u_top/u_boot/bst[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_cam_dist_reg[0]} .original_name {{u_core/u_top/u_boot/cam_dist[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_cam_dist_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_cam_dist_reg[0]} .single_bit_orig_name {u_core/u_top/u_boot/cam_dist[0]}
@@ -1475,6 +1317,11 @@ set_db -quiet inst:chip/u_core_u_top_u_boot_geom_reg .orig_hdl_instantiated fals
 set_db -quiet inst:chip/u_core_u_top_u_boot_geom_reg .single_bit_orig_name u_core/u_top/u_boot/geom
 set_db -quiet inst:chip/u_core_u_top_u_boot_geom_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_boot_geom_reg/Q .original_name u_core/u_top/u_boot/geom/q
+set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .original_name {{u_core/u_top/u_boot/mst[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .single_bit_orig_name {u_core/u_top/u_boot/mst[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_boot_mst_reg[0]/Q} .original_name {u_core/u_top/u_boot/mst[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_ntex_reg[0]} .original_name {{u_core/u_top/u_boot/ntex[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_ntex_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_ntex_reg[0]} .single_bit_orig_name {u_core/u_top/u_boot/ntex[0]}
@@ -2035,11 +1882,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[12]} .orig_hdl_instantiated f
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[12]} .single_bit_orig_name {u_core/u_top/u_boot/w[12]}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[12]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[12]/Q} .original_name {u_core/u_top/u_boot/w[12]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .original_name {{u_core/u_top/u_boot/w[14]}}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .single_bit_orig_name {u_core/u_top/u_boot/w[14]}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[14]/Q} .original_name {u_core/u_top/u_boot/w[14]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .original_name {{u_core/u_top/u_boot/w[13]}}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .single_bit_orig_name {u_core/u_top/u_boot/w[13]}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[13]/Q} .original_name {u_core/u_top/u_boot/w[13]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[15]} .original_name {{u_core/u_top/u_boot/w[15]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[15]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[15]} .single_bit_orig_name {u_core/u_top/u_boot/w[15]}
@@ -2120,6 +1967,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[31]} .orig_hdl_instantiated f
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[31]} .single_bit_orig_name {u_core/u_top/u_boot/w[31]}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[31]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[31]/Q} .original_name {u_core/u_top/u_boot/w[31]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .original_name {{u_core/u_top/u_boot/widx[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .single_bit_orig_name {u_core/u_top/u_boot/widx[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[1]/Q} .original_name {u_core/u_top/u_boot/widx[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[3]} .original_name {{u_core/u_top/u_boot/widx[3]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[3]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[3]} .single_bit_orig_name {u_core/u_top/u_boot/widx[3]}
@@ -2420,11 +2272,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_ay_reg[7]} .orig_hdl_
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_ay_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/ay[7]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_ay_reg[7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_ay_reg[7]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/ay[7]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[4]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[4]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[4]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[4]}
@@ -3370,16 +3222,16 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_inten_reg[7]} .orig_h
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_inten_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/inten[7]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_inten_reg[7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_inten_reg[7]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/inten[7]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[2]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[2]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[3]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_k_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/k[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_k_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_k_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/k[0]}
@@ -5305,11 +5157,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_r2_reg[17]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_r2_reg[17]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/r2[17]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_r2_reg[17]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_r2_reg[17]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/r2[17]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .original_name u_core/u_top/u_core/g_geom.u_geom/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_geom/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg/Q .original_name u_core/u_top/u_core/g_geom.u_geom/req_valid/q
 set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_sel_prev_reg .original_name u_core/u_top/u_core/g_geom.u_geom/sel_prev
 set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_sel_prev_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_sel_prev_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_geom/sel_prev
@@ -10585,11 +10432,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_obj_blk_sh_w_reg[7][31]} .
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_obj_blk_sh_w_reg[7][31]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_obj_blk/sh_w[7][31]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_obj_blk_sh_w_reg[7][31]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_obj_blk_sh_w_reg[7][31]/Q} .original_name {u_core/u_top/u_core/g_geom.u_obj_blk/sh_w[7][31]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/bcnt[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/bcnt[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[1]}
@@ -10920,11 +10762,21 @@ set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_obj_start_reg .orig_
 set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_obj_start_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_walker/obj_start
 set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_obj_start_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_obj_start_reg/Q .original_name u_core/u_top/u_core/g_geom.u_walker/obj_start/q
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .original_name u_core/u_top/u_core/g_geom.u_walker/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_walker/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg/Q .original_name u_core/u_top/u_core/g_geom.u_walker/req_valid/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/st[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/st[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/st[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/st[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/walk_idx[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[1]}
@@ -11095,11 +10947,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wdata_reg[31]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wdata_reg[31]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/walk_wdata[31]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wdata_reg[31]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wdata_reg[31]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/walk_wdata[31]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .original_name u_core/u_top/u_core/g_geom.u_walker/walk_wr
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_walker/walk_wr
-set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg/Q .original_name u_core/u_top/u_core/g_geom.u_walker/walk_wr/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_rd_q_reg[0]} .original_name {{u_core/u_top/u_core/g_rd_q[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_rd_q_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_rd_q_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_rd_q[0]}
@@ -11560,6 +11407,11 @@ set_db -quiet inst:chip/u_core_u_top_u_core_g_tex.u_tex_resp_valid_reg .orig_hdl
 set_db -quiet inst:chip/u_core_u_top_u_core_g_tex.u_tex_resp_valid_reg .single_bit_orig_name u_core/u_top/u_core/g_tex.u_tex/resp_valid
 set_db -quiet inst:chip/u_core_u_top_u_core_g_tex.u_tex_resp_valid_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_g_tex.u_tex_resp_valid_reg/Q .original_name u_core/u_top/u_core/g_tex.u_tex/resp_valid/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .original_name {{u_core/u_top/u_core/g_tex.u_tex/st[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_tex.u_tex/st[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]/Q} .original_name {u_core/u_top/u_core/g_tex.u_tex/st[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[1]} .original_name {{u_core/u_top/u_core/g_tex.u_tex/st[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_tex.u_tex/st[1]}
@@ -11615,6 +11467,16 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_obj_count_reg[4]} .orig_hdl_instant
 set_db -quiet {inst:chip/u_core_u_top_u_core_obj_count_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/obj_count[4]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_obj_count_reg[4]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_obj_count_reg[4]/Q} .original_name {u_core/u_top/u_core/obj_count[4]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_busy_reg .original_name u_core/u_top/u_core/p4_busy
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_busy_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_busy_reg .single_bit_orig_name u_core/u_top/u_core/p4_busy
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_busy_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_p4_busy_reg/Q .original_name u_core/u_top/u_core/p4_busy/q
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_is_tex_reg .original_name u_core/u_top/u_core/p4_is_tex
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_is_tex_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_is_tex_reg .single_bit_orig_name u_core/u_top/u_core/p4_is_tex
+set_db -quiet inst:chip/u_core_u_top_u_core_p4_is_tex_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_p4_is_tex_reg/Q .original_name u_core/u_top/u_core/p4_is_tex/q
 set_db -quiet inst:chip/u_core_u_top_u_core_swap_ack_reg .original_name u_core/u_top/u_core/swap_ack
 set_db -quiet inst:chip/u_core_u_top_u_core_swap_ack_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_swap_ack_reg .single_bit_orig_name u_core/u_top/u_core/swap_ack
@@ -11985,11 +11847,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[7]} .orig_hdl_instan
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/ctrl[7]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_ctrl_reg[7]/Q} .original_name {u_core/u_top/u_core/u_csr/ctrl[7]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .original_name {{u_core/u_top/u_core/u_csr/ctrl[8]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/ctrl[8]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]/Q} .original_name {u_core/u_top/u_core/u_csr/ctrl[8]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[9]} .original_name {{u_core/u_top/u_core/u_csr/ctrl[9]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[9]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[9]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/ctrl[9]}
@@ -13255,6 +13112,66 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_p3_flush_reg .orig_hdl_instant
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_p3_flush_reg .single_bit_orig_name u_core/u_top/u_core/u_csr/p3_flush
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_p3_flush_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_p3_flush_reg/Q .original_name u_core/u_top/u_core/u_csr/p3_flush/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[17]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[17]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[17]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[20]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[20]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[20]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[21]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[21]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[21]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[22]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[22]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[22]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[24]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[24]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[24]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[25]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[25]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[25]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[26]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[26]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[26]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[27]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[27]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[27]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[28]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[28]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[28]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[29]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[29]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[29]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[30]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[30]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[30]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[31]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[31]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[31]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_pal_wr_data_reg[0]} .original_name {{u_core/u_top/u_core/u_csr/pal_wr_data[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_pal_wr_data_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_pal_wr_data_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/pal_wr_data[0]}
@@ -13320,11 +13237,6 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_push_reg .orig_hdl_instan
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_push_reg .single_bit_orig_name u_core/u_top/u_core/u_csr/pend_push
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_push_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_push_reg/Q .original_name u_core/u_top/u_core/u_csr/pend_push/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .original_name u_core/u_top/u_core/u_csr/pend_rd3
-set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .single_bit_orig_name u_core/u_top/u_core/u_csr/pend_rd3
-set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg/Q .original_name u_core/u_top/u_core/u_csr/pend_rd3/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_push_data_reg[0]} .original_name {{u_core/u_top/u_core/u_csr/push_data[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_push_data_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_push_data_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/push_data[0]}
@@ -16410,6 +16322,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rd_addr_reg[24]} .orig_hdl_i
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rd_addr_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/rd_addr[24]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rd_addr_reg[24]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_rd_addr_reg[24]/Q} .original_name {u_core/u_top/u_core/u_feed/rd_addr[24]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .original_name {{u_core/u_top/u_core/u_feed/rem[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/rem[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_rem_reg[0]/Q} .original_name {u_core/u_top/u_core/u_feed/rem[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[1]} .original_name {{u_core/u_top/u_core/u_feed/rem[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/rem[1]}
@@ -16425,17 +16342,22 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[3]} .orig_hdl_instan
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/rem[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_rem_reg[3]/Q} .original_name {u_core/u_top/u_core/u_feed/rem[3]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .original_name u_core/u_top/u_core/u_feed/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_req_valid_reg/Q .original_name u_core/u_top/u_core/u_feed/req_valid/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_restart_req_reg .original_name u_core/u_top/u_core/u_feed/restart_req
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_restart_req_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_restart_req_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/restart_req
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_restart_req_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_restart_req_reg/Q .original_name u_core/u_top/u_core/u_feed/restart_req/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .original_name u_core/u_top/u_core/u_feed/skipping
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/skipping
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skipping_reg/Q .original_name u_core/u_top/u_core/u_feed/skipping/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skipping_reg/QN .original_name u_core/u_top/u_core/u_feed/skipping/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_restart_req_reg/QN .original_name u_core/u_top/u_core/u_feed/restart_req/q
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .original_name u_core/u_top/u_core/u_feed/skip_req
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/skip_req
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skip_req_reg/Q .original_name u_core/u_top/u_core/u_feed/skip_req/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_step_pend_reg .original_name u_core/u_top/u_core/u_feed/step_pend
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_step_pend_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_step_pend_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/step_pend
@@ -16451,11 +16373,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[1]} .orig_hdl_inst
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/waddr[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_waddr_reg[1]/Q} .original_name {u_core/u_top/u_core/u_feed/waddr[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .original_name {{u_core/u_top/u_core/u_feed/waddr[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/waddr[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]/Q} .original_name {u_core/u_top/u_core/u_feed/waddr[2]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[3]} .original_name {{u_core/u_top/u_core/u_feed/waddr[3]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[3]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/waddr[3]}
@@ -16566,11 +16483,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[24]} .orig_hdl_ins
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/waddr[24]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[24]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_waddr_reg[24]/Q} .original_name {u_core/u_top/u_core/u_feed/waddr[24]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .original_name {{u_core/u_top/u_core/u_feed/wsr[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/wsr[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]/Q} .original_name {u_core/u_top/u_core/u_feed/wsr[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[1]} .original_name {{u_core/u_top/u_core/u_feed/wsr[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/wsr[1]}
@@ -17181,11 +17093,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_addr_q_reg
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_addr_q_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/addr_q[24]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_addr_q_reg[24]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_addr_q_reg[24]/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/addr_q[24]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .original_name {{u_core/u_top/u_core/u_mem/g_split[2].u_split/busy}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/busy}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/busy/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_c_done_reg} .original_name {{u_core/u_top/u_core/u_mem/g_split[2].u_split/c_done}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_c_done_reg} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_c_done_reg} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/c_done}
@@ -17616,6 +17523,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[4].u_split_left_q_reg
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[4].u_split_left_q_reg[8]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[4].u_split/left_q[8]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[4].u_split_left_q_reg[8]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[4].u_split_left_q_reg[8]/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[4].u_split/left_q[8]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/own_port[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/own_port[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/own_port[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/own_port[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/own_port[1]}
@@ -17636,16 +17548,16 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_owner_reg[1]} .orig_hdl_insta
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_owner_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/owner[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_owner_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_owner_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/owner[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/raw_bcnt[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/raw_bcnt[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[2]} .original_name {{u_core/u_top/u_core/u_mem/raw_bcnt[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/raw_bcnt[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[2]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .original_name u_core/u_top/u_core/u_mem/raw_pend
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/raw_pend
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_raw_pend_reg/Q .original_name u_core/u_top/u_core/u_mem/raw_pend/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_rx_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/raw_rx[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_rx_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_rx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/raw_rx[0]}
@@ -17821,6 +17733,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_rr_last_reg[2]} .orig_hdl_ins
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_rr_last_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/rr_last[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_rr_last_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_rr_last_reg[2]/Q} .original_name {u_core/u_top/u_core/u_mem/rr_last[2]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .original_name u_core/u_top/u_core/u_mem/u_phy/addr_en
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/addr_en
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/addr_en/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_byte_units_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/byte_units[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_byte_units_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_byte_units_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/byte_units[0]}
@@ -17926,11 +17843,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_hcnt_reg[3]} .orig_hdl_
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_hcnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/hcnt[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_hcnt_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_hcnt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/hcnt[3]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .original_name u_core/u_top/u_core/u_mem/u_phy/high
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/high
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/high/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_in_n_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/in_n[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_in_n_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_in_n_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/in_n[0]}
@@ -18160,6 +18072,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[0]} .orig_hdl_in
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/ph[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/ph[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/ph[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/ph[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/ph[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[2]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/ph[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/ph[2]}
@@ -18177,11 +18094,11 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_q_cmd_reg .single_bit_or
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_q_cmd_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_q_cmd_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/q_cmd/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_q_cmd_reg/QN .original_name u_core/u_top/u_core/u_mem/u_phy/q_cmd/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/rx[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/rx[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/rx[0]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .original_name u_core/u_top/u_core/u_mem/u_phy/rvalid
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/rvalid
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/rvalid/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/rx[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/rx[1]}
@@ -18502,6 +18419,16 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_sr_tx_reg[7]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_sr_tx_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/sr_tx[7]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_sr_tx_reg[7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_sr_tx_reg[7]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/sr_tx[7]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/st[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/st[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/st[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/st[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[1]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_we_reg .original_name u_core/u_top/u_core/u_mem/u_phy/we
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_we_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_we_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/we
@@ -19272,16 +19199,21 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_buf_q_reg[127]} .orig_hdl_inst
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_buf_q_reg[127]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/buf_q[127]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_buf_q_reg[127]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_buf_q_reg[127]/Q} .original_name {u_core/u_top/u_core/u_p3/buf_q[127]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .original_name {{u_core/u_top/u_core/u_p3/count[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[2]/Q} .original_name {u_core/u_top/u_core/u_p3/count[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .original_name {{u_core/u_top/u_core/u_p3/count[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[3]/Q} .original_name {u_core/u_top/u_core/u_p3/count[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .original_name {{u_core/u_top/u_core/u_p3/count[4]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[4]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[4]/Q} .original_name {u_core/u_top/u_core/u_p3/count[4]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .original_name {{u_core/u_top/u_core/u_p3/idx[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/idx[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_p3/idx[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .original_name {{u_core/u_top/u_core/u_p3/idx[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/idx[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[3]/Q} .original_name {u_core/u_top/u_core/u_p3/idx[3]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_rd_ack_reg .original_name u_core/u_top/u_core/u_p3/rd_ack
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_rd_ack_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_rd_ack_reg .single_bit_orig_name u_core/u_top/u_core/u_p3/rd_ack
@@ -19612,6 +19544,16 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_req_we_reg .orig_hdl_instantiat
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_req_we_reg .single_bit_orig_name u_core/u_top/u_core/u_p3/req_we
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_req_we_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_p3_req_we_reg/Q .original_name u_core/u_top/u_core/u_p3/req_we/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .original_name {{u_core/u_top/u_core/u_p3/ridx[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/ridx[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_p3/ridx[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .original_name {{u_core/u_top/u_core/u_p3/ridx[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/ridx[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]/Q} .original_name {u_core/u_top/u_core/u_p3/ridx[1]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_waiting_reg .original_name u_core/u_top/u_core/u_p3/waiting
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_waiting_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_waiting_reg .single_bit_orig_name u_core/u_top/u_core/u_p3/waiting
@@ -19622,26 +19564,6 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_wr_ack_reg .orig_hdl_instantiat
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_wr_ack_reg .single_bit_orig_name u_core/u_top/u_core/u_p3/wr_ack
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_wr_ack_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_p3_wr_ack_reg/Q .original_name u_core/u_top/u_core/u_p3/wr_ack/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_p4_mux_busy_reg .original_name u_core/u_top/u_core/u_p4_mux/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_p4_mux_busy_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_p4_mux_busy_reg .single_bit_orig_name u_core/u_top/u_core/u_p4_mux/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_p4_mux_busy_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_p4_mux_busy_reg/Q .original_name u_core/u_top/u_core/u_p4_mux/busy/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[0]} .original_name {{u_core/u_top/u_core/u_p4_mux/owner[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p4_mux/owner[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[0]/Q} .original_name {u_core/u_top/u_core/u_p4_mux/owner[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[1]} .original_name {{u_core/u_top/u_core/u_p4_mux/owner[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_p4_mux/owner[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[1]/Q} .original_name {u_core/u_top/u_core/u_p4_mux/owner[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[2]} .original_name {{u_core/u_top/u_core/u_p4_mux/owner[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_p4_mux/owner[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p4_mux_owner_reg[2]/Q} .original_name {u_core/u_top/u_core/u_p4_mux/owner[2]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_acc_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/acc[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_acc_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_acc_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/acc[0]}
@@ -20207,6 +20129,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bb_reg[24]} .orig_hdl_inst
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bb_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/bb[24]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bb_reg[24]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_bb_reg[24]/Q} .original_name {u_core/u_top/u_core/u_raster/bb[24]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .original_name u_core/u_top/u_core/u_raster/busy
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/busy
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_busy_reg/Q .original_name u_core/u_top/u_core/u_raster/busy/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bx0_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/bx0[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bx0_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_bx0_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/bx0[0]}
@@ -20272,6 +20199,21 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ccol_reg[3]} .orig_hdl_ins
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ccol_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/ccol[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ccol_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ccol_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/ccol[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/cnt[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/cnt[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/cnt[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[3]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/cnt[4]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[4]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[4]}
@@ -21542,11 +21484,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[0]} .orig_hdl_insta
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/ek[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ek_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/ek[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/ek[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/ek[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ek_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/ek[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_erow_reg[0][0]} .original_name {{u_core/u_top/u_core/u_raster/erow[0][0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_erow_reg[0][0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_erow_reg[0][0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/erow[0][0]}
@@ -22572,6 +22509,12 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_esty_reg[2][20]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_esty_reg[2][20]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/esty[2][20]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_esty_reg[2][20]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_esty_reg[2][20]/Q} .original_name {u_core/u_top/u_core/u_raster/esty[2][20]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg/Q .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg/QN .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/g_sh.u_sh/color[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/g_sh.u_sh/color[0]}
@@ -22592,6 +22535,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[3]} .o
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/g_sh.u_sh/color[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_color_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/g_sh.u_sh/color[3]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg/Q .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_mask_reg .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/mask
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_mask_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_mask_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/g_sh.u_sh/mask
@@ -22787,6 +22735,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_r_reg[3][7]} .or
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_r_reg[3][7]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/g_sh.u_sh/r[3][7]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_r_reg[3][7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_r_reg[3][7]/Q} .original_name {u_core/u_top/u_core/u_raster/g_sh.u_sh/r[3][7]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .original_name u_core/u_top/u_core/u_raster/gouraud
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/gouraud
+set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_gouraud_reg/Q .original_name u_core/u_top/u_core/u_raster/gouraud/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_gxa_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/gxa[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_gxa_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_gxa_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/gxa[0]}
@@ -25227,56 +25180,34 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pal_base_reg[3]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pal_base_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pal_base[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pal_base_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pal_base_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/pal_base[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/pass[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/pass[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/pass[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/pass[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/pass[4]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[4]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[4]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .original_name {{u_core/u_top/u_core/u_raster/pass[5]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[5]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[5]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[5]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .original_name {{u_core/u_top/u_core/u_raster/pass[6]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[6]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[6]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[6]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .original_name {{u_core/u_top/u_core/u_raster/pass[11]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[11]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[11]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[11]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .original_name {{u_core/u_top/u_core/u_raster/pass[12]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[12]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[12]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[12]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .original_name {{u_core/u_top/u_core/u_raster/pass[13]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[13]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[13]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[13]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .original_name {{u_core/u_top/u_core/u_raster/pass[10]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[10]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[10]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[10]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[10]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[10]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[14]} .original_name {{u_core/u_top/u_core/u_raster/pass[14]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[14]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[14]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[14]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[14]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[14]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[14]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[14]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[14]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .original_name {{u_core/u_top/u_core/u_raster/pass[15]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[15]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[15]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[15]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[15]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[15]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pl_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/pl[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pl_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pl_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pl[0]}
@@ -25327,6 +25258,21 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ramp_log2_reg[1]} .orig_hd
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ramp_log2_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/ramp_log2[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ramp_log2_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ramp_log2_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/ramp_log2[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[2]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[3]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[3]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[3]}
@@ -25572,11 +25518,26 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_shade_en_reg .orig_hdl_inst
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_shade_en_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/shade_en
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_shade_en_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_shade_en_reg/Q .original_name u_core/u_top/u_core/u_raster/shade_en/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/st[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/st[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/st[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/st[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/st[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/st[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/st[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/st[3]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/st[4]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[4]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[4]}
@@ -25587,11 +25548,31 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_start_pend_reg .orig_hdl_in
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_start_pend_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/start_pend
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_start_pend_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_start_pend_reg/Q .original_name u_core/u_top/u_core/u_raster/start_pend/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/su[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/su[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/su[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/su[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/su[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/su[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/su[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/su[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/su[4]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[4]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/su[4]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[5]} .original_name {{u_core/u_top/u_core/u_raster/su[5]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[5]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[5]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[5]}
@@ -25612,11 +25593,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[3]} .orig_hdl_insta
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/sw[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/sw[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/sw[4]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/sw[4]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/sw[4]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_frame_clear_reg .original_name u_core/u_top/u_core/u_raster/tex_frame_clear
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_frame_clear_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_frame_clear_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/tex_frame_clear
@@ -29222,11 +29198,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_vz_reg[2][15]} .orig_hdl_i
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_vz_reg[2][15]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/vz[2][15]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_vz_reg[2][15]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_vz_reg[2][15]/Q} .original_name {u_core/u_top/u_core/u_raster/vz[2][15]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/wcnt[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/wcnt[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/wcnt[3]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/wcnt_v[3]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[3]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/wcnt_v[3]}
@@ -29282,11 +29253,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_x_reg[8]} .orig_hdl_instan
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_x_reg[8]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/x[8]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_x_reg[8]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_x_reg[8]/Q} .original_name {u_core/u_top/u_core/u_raster/x[8]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/xl[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/xl[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_xl_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/xl[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/xl[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/xl[1]}
@@ -31550,12 +31516,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[0]} .single_bit_orig_name {
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[0]/Q} .original_name {u_core/u_top/u_boot/bst[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[0]/QN} .original_name {u_core/u_top/u_boot/bst[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .original_name {{u_core/u_top/u_boot/bst[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .single_bit_orig_name {u_core/u_top/u_boot/bst[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[1]/Q} .original_name {u_core/u_top/u_boot/bst[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[1]/QN} .original_name {u_core/u_top/u_boot/bst[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[2]} .original_name {{u_core/u_top/u_boot/bst[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[2]} .single_bit_orig_name {u_core/u_top/u_boot/bst[2]}
@@ -31574,12 +31534,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[4]} .single_bit_orig_name {
 set_db -quiet {inst:chip/u_core_u_top_u_boot_bst_reg[4]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[4]/Q} .original_name {u_core/u_top/u_boot/bst[4]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_boot_bst_reg[4]/QN} .original_name {u_core/u_top/u_boot/bst[4]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .original_name {{u_core/u_top/u_boot/mst[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .single_bit_orig_name {u_core/u_top/u_boot/mst[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_boot_mst_reg[0]/Q} .original_name {u_core/u_top/u_boot/mst[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_boot_mst_reg[0]/QN} .original_name {u_core/u_top/u_boot/mst[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[1]} .original_name {{u_core/u_top/u_boot/mst[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_mst_reg[1]} .single_bit_orig_name {u_core/u_top/u_boot/mst[1]}
@@ -31610,12 +31564,12 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[8]} .single_bit_orig_name {u_
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[8]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[8]/Q} .original_name {u_core/u_top/u_boot/w[8]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[8]/QN} .original_name {u_core/u_top/u_boot/w[8]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .original_name {{u_core/u_top/u_boot/w[13]}}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .single_bit_orig_name {u_core/u_top/u_boot/w[13]}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[13]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[13]/Q} .original_name {u_core/u_top/u_boot/w[13]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[13]/QN} .original_name {u_core/u_top/u_boot/w[13]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .original_name {{u_core/u_top/u_boot/w[14]}}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .single_bit_orig_name {u_core/u_top/u_boot/w[14]}
+set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[14]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[14]/Q} .original_name {u_core/u_top/u_boot/w[14]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_boot_w_reg[14]/QN} .original_name {u_core/u_top/u_boot/w[14]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[16]} .original_name {{u_core/u_top/u_boot/w[16]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[16]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_w_reg[16]} .single_bit_orig_name {u_core/u_top/u_boot/w[16]}
@@ -31628,30 +31582,24 @@ set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[0]} .single_bit_orig_name 
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[0]/Q} .original_name {u_core/u_top/u_boot/widx[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[0]/QN} .original_name {u_core/u_top/u_boot/widx[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .original_name {{u_core/u_top/u_boot/widx[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .single_bit_orig_name {u_core/u_top/u_boot/widx[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[1]/Q} .original_name {u_core/u_top/u_boot/widx[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[1]/QN} .original_name {u_core/u_top/u_boot/widx[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[2]} .original_name {{u_core/u_top/u_boot/widx[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[2]} .single_bit_orig_name {u_core/u_top/u_boot/widx[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_boot_widx_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[2]/Q} .original_name {u_core/u_top/u_boot/widx[2]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_boot_widx_reg[2]/QN} .original_name {u_core/u_top/u_boot/widx[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[0]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[1]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[1]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[2]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[2]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[2]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[3]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/bcnt[3]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[3]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_bcnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/bcnt[3]}
@@ -31670,18 +31618,24 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[0]} .single_bit
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[0]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[3]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[3]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[1]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[1]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/j[4]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/j[4]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[4]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_j_reg[4]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/j[4]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .original_name u_core/u_top/u_core/g_geom.u_geom/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_geom/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg/Q .original_name u_core/u_top/u_core/g_geom.u_geom/req_valid/q
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_geom_req_valid_reg/QN .original_name u_core/u_top/u_core/g_geom.u_geom/req_valid/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_st_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_geom/st[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_st_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_geom/st[0]}
@@ -31712,36 +31666,36 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_v_reg[1]} .single_bit
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_geom_v_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_v_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_geom/v[1]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_geom_v_reg[1]/QN} .original_name {u_core/u_top/u_core/g_geom.u_geom/v[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/st[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/st[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[0]/QN} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/st[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/st[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[1]/QN} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/bcnt[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[0]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_bcnt_reg[0]/QN} .original_name {u_core/u_top/u_core/g_geom.u_walker/bcnt[0]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .original_name u_core/u_top/u_core/g_geom.u_walker/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_walker/req_valid
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg/Q .original_name u_core/u_top/u_core/g_geom.u_walker/req_valid/q
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_req_valid_reg/QN .original_name u_core/u_top/u_core/g_geom.u_walker/req_valid/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/st[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/st[2]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[2]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_st_reg[2]/QN} .original_name {u_core/u_top/u_core/g_geom.u_walker/st[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .original_name {{u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]/Q} .original_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_idx_reg[0]/QN} .original_name {u_core/u_top/u_core/g_geom.u_walker/walk_idx[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .original_name {{u_core/u_top/u_core/g_tex.u_tex/st[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/g_tex.u_tex/st[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]/Q} .original_name {u_core/u_top/u_core/g_tex.u_tex/st[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_g_tex.u_tex_st_reg[0]/QN} .original_name {u_core/u_top/u_core/g_tex.u_tex/st[0]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .original_name u_core/u_top/u_core/g_geom.u_walker/walk_wr
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .single_bit_orig_name u_core/u_top/u_core/g_geom.u_walker/walk_wr
+set_db -quiet inst:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg/Q .original_name u_core/u_top/u_core/g_geom.u_walker/walk_wr/q
+set_db -quiet pin:chip/u_core_u_top_u_core_g_geom.u_walker_walk_wr_reg/QN .original_name u_core/u_top/u_core/g_geom.u_walker/walk_wr/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .original_name {{u_core/u_top/u_core/u_csr/ctrl[8]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/ctrl[8]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]/Q} .original_name {u_core/u_top/u_core/u_csr/ctrl[8]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_ctrl_reg[8]/QN} .original_name {u_core/u_top/u_core/u_csr/ctrl[8]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_addr_reg[2]} .original_name {{u_core/u_top/u_core/u_csr/p3_addr[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_addr_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_addr_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_addr[2]}
@@ -31850,12 +31804,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[16]} .single_bit
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[16]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[16]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[16]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[16]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[16]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[17]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[17]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[17]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[17]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[17]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[18]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[18]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[18]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[18]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[18]}
@@ -31868,144 +31816,84 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[19]} .single_bit
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[19]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[19]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[19]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[19]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[19]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[20]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[20]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[20]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[20]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[20]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[21]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[21]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[21]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[21]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[21]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[22]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[22]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[22]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[22]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[22]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[23]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[23]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[23]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[23]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[23]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[24]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[24]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[24]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[24]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[24]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[25]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[25]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[25]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[25]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[25]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[26]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[26]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[26]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[26]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[26]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[27]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[27]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[27]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[27]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[27]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[28]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[28]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[28]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[28]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[28]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[29]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[29]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[29]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[29]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[29]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[30]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[30]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[30]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[30]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[30]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .original_name {{u_core/u_top/u_core/u_csr/p3_wdata[31]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .single_bit_orig_name {u_core/u_top/u_core/u_csr/p3_wdata[31]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]/Q} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[31]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_csr_p3_wdata_reg[31]/QN} .original_name {u_core/u_top/u_core/u_csr/p3_wdata[31]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .original_name u_core/u_top/u_core/u_csr/pend_rd3
+set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .single_bit_orig_name u_core/u_top/u_core/u_csr/pend_rd3
+set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg/Q .original_name u_core/u_top/u_core/u_csr/pend_rd3/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_rd3_reg/QN .original_name u_core/u_top/u_core/u_csr/pend_rd3/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg .original_name u_core/u_top/u_core/u_csr/pend_wr3
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg .single_bit_orig_name u_core/u_top/u_core/u_csr/pend_wr3
 set_db -quiet inst:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg/Q .original_name u_core/u_top/u_core/u_csr/pend_wr3/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_csr_pend_wr3_reg/QN .original_name u_core/u_top/u_core/u_csr/pend_wr3/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .original_name {{u_core/u_top/u_core/u_feed/rem[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/rem[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_rem_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_rem_reg[0]/Q} .original_name {u_core/u_top/u_core/u_feed/rem[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_rem_reg[0]/QN} .original_name {u_core/u_top/u_core/u_feed/rem[0]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .original_name u_core/u_top/u_core/u_feed/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/req_valid
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_req_valid_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_req_valid_reg/Q .original_name u_core/u_top/u_core/u_feed/req_valid/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_req_valid_reg/QN .original_name u_core/u_top/u_core/u_feed/req_valid/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .original_name u_core/u_top/u_core/u_feed/skip_req
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/skip_req
-set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skip_req_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skip_req_reg/Q .original_name u_core/u_top/u_core/u_feed/skip_req/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skip_req_reg/QN .original_name u_core/u_top/u_core/u_feed/skip_req/q
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .original_name u_core/u_top/u_core/u_feed/skipping
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/skipping
+set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_skipping_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skipping_reg/Q .original_name u_core/u_top/u_core/u_feed/skipping/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_skipping_reg/QN .original_name u_core/u_top/u_core/u_feed/skipping/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_started_reg .original_name u_core/u_top/u_core/u_feed/started
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_started_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_started_reg .single_bit_orig_name u_core/u_top/u_core/u_feed/started
 set_db -quiet inst:chip/u_core_u_top_u_core_u_feed_started_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_started_reg/Q .original_name u_core/u_top/u_core/u_feed/started/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_feed_started_reg/QN .original_name u_core/u_top/u_core/u_feed/started/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .original_name {{u_core/u_top/u_core/u_feed/waddr[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/waddr[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]/Q} .original_name {u_core/u_top/u_core/u_feed/waddr[2]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_waddr_reg[2]/QN} .original_name {u_core/u_top/u_core/u_feed/waddr[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .original_name {{u_core/u_top/u_core/u_feed/wsr[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_feed/wsr[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]/Q} .original_name {u_core/u_top/u_core/u_feed/wsr[0]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_feed_wsr_reg[0]/QN} .original_name {u_core/u_top/u_core/u_feed/wsr[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg} .original_name {{u_core/u_top/u_core/u_mem/g_split[1].u_split/busy}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[1].u_split/busy}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[1].u_split/busy/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[1].u_split_busy_reg/QN} .original_name {u_core/u_top/u_core/u_mem/g_split[1].u_split/busy/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .original_name {{u_core/u_top/u_core/u_mem/g_split[2].u_split/busy}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/busy}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/busy/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[2].u_split_busy_reg/QN} .original_name {u_core/u_top/u_core/u_mem/g_split[2].u_split/busy/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg} .original_name {{u_core/u_top/u_core/u_mem/g_split[3].u_split/busy}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg} .single_bit_orig_name {u_core/u_top/u_core/u_mem/g_split[3].u_split/busy}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg/Q} .original_name {u_core/u_top/u_core/u_mem/g_split[3].u_split/busy/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_g_split[3].u_split_busy_reg/QN} .original_name {u_core/u_top/u_core/u_mem/g_split[3].u_split/busy/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/own_port[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/own_port[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/own_port[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_own_port_reg[0]/QN} .original_name {u_core/u_top/u_core/u_mem/own_port[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/raw_bcnt[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/raw_bcnt[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[0]/QN} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[0]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .original_name u_core/u_top/u_core/u_mem/raw_pend
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/raw_pend
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_raw_pend_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_raw_pend_reg/Q .original_name u_core/u_top/u_core/u_mem/raw_pend/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_raw_pend_reg/QN .original_name u_core/u_top/u_core/u_mem/raw_pend/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .original_name u_core/u_top/u_core/u_mem/u_phy/addr_en
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/addr_en
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/addr_en/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_addr_en_reg/QN .original_name u_core/u_top/u_core/u_mem/u_phy/addr_en/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/raw_bcnt[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/raw_bcnt[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[1]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_raw_bcnt_reg[1]/QN} .original_name {u_core/u_top/u_core/u_mem/raw_bcnt[1]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .original_name u_core/u_top/u_core/u_mem/u_phy/high
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/high
+set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/high/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_high_reg/QN .original_name u_core/u_top/u_core/u_mem/u_phy/high/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[2]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/k_dly[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/k_dly[2]}
@@ -32018,12 +31906,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[3]} .single_b
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[3]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/k_dly[3]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_k_dly_reg[3]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/k_dly[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/ph[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/ph[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/ph[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_ph_reg[1]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/ph[1]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_q_data_reg .original_name u_core/u_top/u_core/u_mem/u_phy/q_data
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_q_data_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_q_data_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/q_data
@@ -32078,24 +31960,12 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rdata_reg[7]} .single_b
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rdata_reg[7]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_rdata_reg[7]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/rdata[7]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_rdata_reg[7]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/rdata[7]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .original_name u_core/u_top/u_core/u_mem/u_phy/rvalid
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .single_bit_orig_name u_core/u_top/u_core/u_mem/u_phy/rvalid
-set_db -quiet inst:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg/Q .original_name u_core/u_top/u_core/u_mem/u_phy/rvalid/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_mem_u_phy_rvalid_reg/QN .original_name u_core/u_top/u_core/u_mem/u_phy/rvalid/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/st[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/st[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[0]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/st[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/st[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_st_reg[1]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/st[1]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .original_name {{u_core/u_top/u_core/u_mem/u_phy/rx[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_mem/u_phy/rx[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_mem/u_phy/rx[0]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_mem_u_phy_rx_reg[0]/QN} .original_name {u_core/u_top/u_core/u_mem/u_phy/rx[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[0]} .original_name {{u_core/u_top/u_core/u_p3/count[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[0]}
@@ -32108,24 +31978,24 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[1]} .single_bit_orig
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[1]/Q} .original_name {u_core/u_top/u_core/u_p3/count[1]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[1]/QN} .original_name {u_core/u_top/u_core/u_p3/count[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .original_name {{u_core/u_top/u_core/u_p3/count[4]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[4]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[4]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[4]/Q} .original_name {u_core/u_top/u_core/u_p3/count[4]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[4]/QN} .original_name {u_core/u_top/u_core/u_p3/count[4]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .original_name {{u_core/u_top/u_core/u_p3/count[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[2]/Q} .original_name {u_core/u_top/u_core/u_p3/count[2]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[2]/QN} .original_name {u_core/u_top/u_core/u_p3/count[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .original_name {{u_core/u_top/u_core/u_p3/count[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/count[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_count_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[3]/Q} .original_name {u_core/u_top/u_core/u_p3/count[3]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_count_reg[3]/QN} .original_name {u_core/u_top/u_core/u_p3/count[3]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_flushing_reg .original_name u_core/u_top/u_core/u_p3/flushing
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_flushing_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_flushing_reg .single_bit_orig_name u_core/u_top/u_core/u_p3/flushing
 set_db -quiet inst:chip/u_core_u_top_u_core_u_p3_flushing_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_p3_flushing_reg/Q .original_name u_core/u_top/u_core/u_p3/flushing/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_p3_flushing_reg/QN .original_name u_core/u_top/u_core/u_p3/flushing/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .original_name {{u_core/u_top/u_core/u_p3/idx[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/idx[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_p3/idx[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[0]/QN} .original_name {u_core/u_top/u_core/u_p3/idx[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[1]} .original_name {{u_core/u_top/u_core/u_p3/idx[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/idx[1]}
@@ -32138,84 +32008,30 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[2]} .single_bit_orig_n
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[2]/Q} .original_name {u_core/u_top/u_core/u_p3/idx[2]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[2]/QN} .original_name {u_core/u_top/u_core/u_p3/idx[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .original_name {{u_core/u_top/u_core/u_p3/idx[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/idx[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_idx_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[3]/Q} .original_name {u_core/u_top/u_core/u_p3/idx[3]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_idx_reg[3]/QN} .original_name {u_core/u_top/u_core/u_p3/idx[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .original_name {{u_core/u_top/u_core/u_p3/ridx[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/ridx[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]/Q} .original_name {u_core/u_top/u_core/u_p3/ridx[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[0]/QN} .original_name {u_core/u_top/u_core/u_p3/ridx[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .original_name {{u_core/u_top/u_core/u_p3/ridx[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_p3/ridx[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]/Q} .original_name {u_core/u_top/u_core/u_p3/ridx[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_p3_ridx_reg[1]/QN} .original_name {u_core/u_top/u_core/u_p3/ridx[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_attr_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/attr[1]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_attr_reg[1]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_attr_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/attr[1]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_attr_reg[1]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_attr_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/attr[1]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_attr_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/attr[1]/q}
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .original_name u_core/u_top/u_core/u_raster/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_busy_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_busy_reg/Q .original_name u_core/u_top/u_core/u_raster/busy/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_busy_reg/QN .original_name u_core/u_top/u_core/u_raster/busy/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/cnt[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/cnt[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/cnt[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/cnt[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/cnt[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[2]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[2]/QN} .original_name {u_core/u_top/u_core/u_raster/cnt[2]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/cnt[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/cnt[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/cnt[3]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_cnt_reg[3]/QN} .original_name {u_core/u_top/u_core/u_raster/cnt[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/ek[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/ek[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_ek_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ek_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/ek[1]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_ek_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/ek[1]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_frame_done_reg .original_name u_core/u_top/u_core/u_raster/frame_done
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_frame_done_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_frame_done_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/frame_done
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_frame_done_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_frame_done_reg/Q .original_name u_core/u_top/u_core/u_raster/frame_done/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_frame_done_reg/QN .original_name u_core/u_top/u_core/u_raster/frame_done/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg/Q .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_busy_reg/QN .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/busy/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg/Q .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_g_sh.u_sh_done_reg/QN .original_name u_core/u_top/u_core/u_raster/g_sh.u_sh/done/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .original_name u_core/u_top/u_core/u_raster/gouraud
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/gouraud
-set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_gouraud_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_gouraud_reg/Q .original_name u_core/u_top/u_core/u_raster/gouraud/q
-set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_gouraud_reg/QN .original_name u_core/u_top/u_core/u_raster/gouraud/q
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_has_uv_reg .original_name u_core/u_top/u_core/u_raster/has_uv
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_has_uv_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_has_uv_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/has_uv
@@ -32228,12 +32044,36 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_need_cr_reg .single_bit_ori
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_need_cr_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_need_cr_reg/Q .original_name u_core/u_top/u_core/u_raster/need_cr/q
 set_db -quiet pin:chip/u_core_u_top_u_core_u_raster_need_cr_reg/QN .original_name u_core/u_top/u_core/u_raster/need_cr/q
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/pass[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/pass[2]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[2]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[2]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[2]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[2]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/pass[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[3]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[3]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[3]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/pass[4]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[4]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[4]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[4]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[4]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[4]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .original_name {{u_core/u_top/u_core/u_raster/pass[5]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[5]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[5]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[5]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[5]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[5]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[5]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .original_name {{u_core/u_top/u_core/u_raster/pass[6]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[6]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[6]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[6]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[6]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[6]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[6]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[7]} .original_name {{u_core/u_top/u_core/u_raster/pass[7]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[7]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[7]}
@@ -32252,36 +32092,24 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[9]} .single_bit_o
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[9]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[9]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[9]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[9]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[9]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .original_name {{u_core/u_top/u_core/u_raster/pass[10]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[10]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[10]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[10]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[10]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[10]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[10]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .original_name {{u_core/u_top/u_core/u_raster/pass[15]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[15]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[15]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[15]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[15]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[15]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[15]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/rcnt[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/rcnt[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .original_name {{u_core/u_top/u_core/u_raster/rcnt[2]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/rcnt[2]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/rcnt[2]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_rcnt_reg[2]/QN} .original_name {u_core/u_top/u_core/u_raster/rcnt[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .original_name {{u_core/u_top/u_core/u_raster/pass[11]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[11]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[11]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[11]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[11]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[11]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[11]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .original_name {{u_core/u_top/u_core/u_raster/pass[12]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[12]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[12]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[12]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[12]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[12]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[12]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .original_name {{u_core/u_top/u_core/u_raster/pass[13]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/pass[13]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_pass_reg[13]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[13]/Q} .original_name {u_core/u_top/u_core/u_raster/pass[13]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_pass_reg[13]/QN} .original_name {u_core/u_top/u_core/u_raster/pass[13]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_rd_c_reg .original_name u_core/u_top/u_core/u_raster/rd_c
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_rd_c_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_rd_c_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/rd_c
@@ -32306,54 +32134,18 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sh_i_reg[0]} .single_bit_o
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sh_i_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sh_i_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/sh_i[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sh_i_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/sh_i[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/st[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/st[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/st[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/st[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/st[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/st[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/st[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/st[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_st_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/st[3]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_st_reg[3]/QN} .original_name {u_core/u_top/u_core/u_raster/st[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/su[0]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[0]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[0]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/su[0]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/su[0]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .original_name {{u_core/u_top/u_core/u_raster/su[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[1]/Q} .original_name {u_core/u_top/u_core/u_raster/su[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[1]/QN} .original_name {u_core/u_top/u_core/u_raster/su[1]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/su[3]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[3]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[3]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/su[3]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[3]/QN} .original_name {u_core/u_top/u_core/u_raster/su[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/su[4]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/su[4]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_su_reg[4]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/su[4]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_su_reg[4]/QN} .original_name {u_core/u_top/u_core/u_raster/su[4]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/sw[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/sw[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/sw[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/sw[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .original_name {{u_core/u_top/u_core/u_raster/sw[4]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/sw[4]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_sw_reg[4]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[4]/Q} .original_name {u_core/u_top/u_core/u_raster/sw[4]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_sw_reg[4]/QN} .original_name {u_core/u_top/u_core/u_raster/sw[4]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_need_fetch_reg .original_name u_core/u_top/u_core/u_raster/tex_need_fetch
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_need_fetch_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_raster_tex_need_fetch_reg .single_bit_orig_name u_core/u_top/u_core/u_raster/tex_need_fetch
@@ -32378,6 +32170,12 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[2]} .single_bit_o
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[2]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_wcnt_reg[2]/Q} .original_name {u_core/u_top/u_core/u_raster/wcnt[2]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_wcnt_reg[2]/QN} .original_name {u_core/u_top/u_core/u_raster/wcnt[2]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .original_name {{u_core/u_top/u_core/u_raster/wcnt[3]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/wcnt[3]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_raster/wcnt[3]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_wcnt_reg[3]/QN} .original_name {u_core/u_top/u_core/u_raster/wcnt[3]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/wcnt_v[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_wcnt_v_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/wcnt_v[0]}
@@ -32402,6 +32200,12 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_x_reg[0]} .single_bit_orig
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_x_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_x_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/x[0]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_x_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/x[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/xl[0]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/xl[0]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_xl_reg[0]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_xl_reg[0]/Q} .original_name {u_core/u_top/u_core/u_raster/xl[0]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_raster_xl_reg[0]/QN} .original_name {u_core/u_top/u_core/u_raster/xl[0]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_y_reg[0]} .original_name {{u_core/u_top/u_core/u_raster/y[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_y_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_raster_y_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_raster/y[0]}
@@ -35999,11 +35803,6 @@ set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_active1_reg .orig_hdl_i
 set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_active1_reg .single_bit_orig_name u_core/u_top/u_core/u_disp/u_pix/active1
 set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_active1_reg .gint_phase_inversion false
 set_db -quiet pin:chip/u_core_u_top_u_core_u_disp_u_pix_active1_reg/Q .original_name u_core/u_top/u_core/u_disp/u_pix/active1/q
-set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .original_name u_core/u_top/u_core/u_disp/u_pix/armed
-set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .orig_hdl_instantiated false
-set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .single_bit_orig_name u_core/u_top/u_core/u_disp/u_pix/armed
-set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .gint_phase_inversion false
-set_db -quiet pin:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg/Q .original_name u_core/u_top/u_core/u_disp/u_pix/armed/q
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_cur_byte_reg[0]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/cur_byte[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_cur_byte_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_cur_byte_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/cur_byte[0]}
@@ -36054,6 +35853,11 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[0]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[0]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[0]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[0]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[0]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[1]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[1]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[1]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[2]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[2]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[2]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[2]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[2]}
@@ -36064,26 +35868,6 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[3]} .orig_hdl
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[3]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[3]}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[3]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[3]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[3]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[4]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[4]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[4]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[5]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[5]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[5]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[6]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[6]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[6]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[7]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[7]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[7]/q}
 set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_frame_pulse_reg .original_name u_core/u_top/u_core/u_disp/u_pix/frame_pulse
 set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_frame_pulse_reg .orig_hdl_instantiated false
 set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_frame_pulse_reg .single_bit_orig_name u_core/u_top/u_core/u_disp/u_pix/frame_pulse
@@ -36325,12 +36109,36 @@ set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]} .single_
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]} .gint_phase_inversion false
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]/Q} .original_name {u_core/u_top/u_core/u_disp/u_fifo/wbin[5]/q}
 set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_fifo_wbin_reg[5]/QN} .original_name {u_core/u_top/u_core/u_disp/u_fifo/wbin[5]/q}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[1]}}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .orig_hdl_instantiated false
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[1]}
-set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]} .gint_phase_inversion false
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[1]/q}
-set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[1]/QN} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[1]/q}
+set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .original_name u_core/u_top/u_core/u_disp/u_pix/armed
+set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .orig_hdl_instantiated false
+set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .single_bit_orig_name u_core/u_top/u_core/u_disp/u_pix/armed
+set_db -quiet inst:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg .gint_phase_inversion false
+set_db -quiet pin:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg/Q .original_name u_core/u_top/u_core/u_disp/u_pix/armed/q
+set_db -quiet pin:chip/u_core_u_top_u_core_u_disp_u_pix_armed_reg/QN .original_name u_core/u_top/u_core/u_disp/u_pix/armed/q
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[4]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[4]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[4]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[4]/QN} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[4]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[5]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[5]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[5]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[5]/QN} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[5]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[6]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[6]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[6]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[6]/QN} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[6]/q}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .original_name {{u_core/u_top/u_core/u_disp/u_pix/debt[7]}}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .orig_hdl_instantiated false
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_pix/debt[7]}
+set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]} .gint_phase_inversion false
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]/Q} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[7]/q}
+set_db -quiet {pin:chip/u_core_u_top_u_core_u_disp_u_pix_debt_reg[7]/QN} .original_name {u_core/u_top/u_core/u_disp/u_pix/debt[7]/q}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[0]} .original_name {{u_core/u_top/u_core/u_disp/u_ctl_sync/meta[0]}}
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[0]} .orig_hdl_instantiated false
 set_db -quiet {inst:chip/u_core_u_top_u_core_u_disp_u_ctl_sync_meta_reg[0]} .single_bit_orig_name {u_core/u_top/u_core/u_disp/u_ctl_sync/meta[0]}
@@ -39678,7 +39486,7 @@ set_db -quiet source_verbose true
 ##
 ## Written by Genus(TM) Synthesis Solution version 21.19-s055_1
 ## flowkit v21.12-s019_1
-## Written on 18:37:54 08-Dec 2026
+## Written on 22:00:59 12-Dec 2026
 #############################################################
 #####   Flow Definitions   ##################################
 
@@ -39733,7 +39541,7 @@ if {[is_attribute flow_step_next -obj_type root]} {set_db flow_step_next {}}
 if {[is_attribute flow_working_directory -obj_type root]} {set_db flow_working_directory .}
 if {[is_attribute flow_branch -obj_type root]} {set_db flow_branch {}}
 if {[is_attribute flow_caller_data -obj_type root]} {set_db flow_caller_data {}}
-if {[is_attribute flow_metrics_snapshot_uuid -obj_type root]} {set_db flow_metrics_snapshot_uuid 94328281-9f1e-4f57-b51f-e15c020da162}
+if {[is_attribute flow_metrics_snapshot_uuid -obj_type root]} {set_db flow_metrics_snapshot_uuid eabd9225-f8bb-41fc-b833-b89903536d74}
 if {[is_attribute flow_starting_db -obj_type root]} {set_db flow_starting_db {}}
 if {[is_attribute flow_db_directory -obj_type root]} {set_db flow_db_directory dbs}
 if {[is_attribute flow_report_directory -obj_type root]} {set_db flow_report_directory reports}

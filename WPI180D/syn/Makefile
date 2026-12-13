@@ -11,7 +11,7 @@ TOP_LIB=/opt/libraries/tsmc/tsmc18
 STD_CELL_LIB=$(TOP_LIB)/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7ttc.lib
 IO_LIB=$(TOP_LIB)/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvtc.lib
 
-SDC=../../syn/asic/crac_cdc.sdc
+SDC=../constraints/crac_cdc.sdc
 
 CELL_LEF=$(TOP_LIB)/digital/Back_End/lef/tcb018gbwp7t_270a/lef/tcb018gbwp7t_6lm.lef
 IO_LEF=$(TOP_LIB)/digital/Back_End/lef/tpd018nv_280a/mt_2/6lm/lef/tpd018nv_6lm.lef
